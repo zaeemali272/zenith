@@ -20,21 +20,23 @@ Zenith is organized into three modular repositories:
 
 ## 🎥 Video Showcase
 
-[![Zenith Showcase](https://img.youtube.com/vi/09G4APMCORQ/0.jpg)](https://www.youtube.com/watch?v=09G4APMCORQ)
+[![Zenith Showcase](https://img.youtube.com/vi/EmZYRkOUBwc/0.jpg)](https://youtu.be/EmZYRkOUBwc)
 
-<details>
-<summary>📸 Click to view screenshot gallery</summary>
+---
 
-<p align="center">
-  <img src="assets/2026-05-25-113908_hyprshot.png" width="800"><br>
-  <img src="assets/2026-05-25-113646_hyprshot.png" width="800"><br>
-  <img src="assets/2026-05-25-113837_hyprshot.png" width="800"><br>
-  <img src="assets/2026-05-25-113807_hyprshot.png" width="800"><br>
-  <img src="assets/2026-05-25-113549_hyprshot.png" width="800"><br>
-  <img src="assets/2026-05-25-113535_hyprshot.png" width="800">
-</p>
+## 📸 Screenshots
 
-</details>
+<table align="center">
+  <tr>
+    <td colspan="4"><img src="assets/screenshots/main.png" alt="Main Desktop Overview"></td>
+  </tr>
+  <tr>
+    <td colspan="1"><img src="assets/screenshots/control-center.png" alt="Control Center"></td>
+    <td colspan="1"><img src="assets/screenshots/wallpaper.png" alt="Wallpaper Selector"></td>
+    <td colspan="1" align="center"><img src="assets/screenshots/power-profile.png" alt="Power Profile"></td>
+    <td colspan="1" align="center"><img src="assets/screenshots/bluetooth.png" alt="Bluetooth Manager"></td>
+  </tr>
+</table>
 
 ---
 
