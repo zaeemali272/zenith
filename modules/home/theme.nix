@@ -6,7 +6,7 @@
       tweaks = [ "black" ];
     })
     pkgs.adw-gtk3
-    pkgs.reversal-icon-theme
+    pkgs.papirus-icon-theme  # switched from reversal-icon-theme (broken - missing status/24 folder)
     pkgs.bibata-cursors
     pkgs.gsettings-desktop-schemas
   ];
@@ -26,8 +26,8 @@
       });
     };
     iconTheme = {
-      name = lib.mkForce "Reversal-dark";
-      package = lib.mkForce pkgs.reversal-icon-theme;
+      name = lib.mkForce "Papirus-Dark";
+      package = lib.mkForce pkgs.papirus-icon-theme;
     };
     cursorTheme = {
       name = lib.mkForce "Bibata-Modern-Classic";
@@ -39,7 +39,7 @@
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
       gtk-theme = "Orchis-Dark";
-      icon-theme = "Reversal-dark";
+      icon-theme = "Papirus-Dark";
       cursor-theme = "Bibata-Modern-Classic";
     };
   };
@@ -47,9 +47,9 @@
   xdg.configFile."caelestia/cli.json" = {
     text = builtins.toJSON {
       theme = {
-        iconTheme = "Reversal-dark";
-        iconThemeDark = "Reversal-dark";
-        iconThemeLight = "Reversal";
+        iconTheme = "Papirus-Dark";
+        iconThemeDark = "Papirus-Dark";
+        iconThemeLight = "Papirus";
       };
     };
     force = true;
