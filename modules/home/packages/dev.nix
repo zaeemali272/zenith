@@ -5,6 +5,7 @@
     # --- Core Languages & Runtimes ---
     gcc
     gnumake
+    mariadb
     
     # Python + Libraries (including Pillow for your thumbnail/image scripts)
     (python3.withPackages (ps: with ps; [
