@@ -4,7 +4,7 @@
   # MariaDB Database Service (Disabled on startup)
   # When needed, set enable = true to start local MariaDB daemon.
   services.mysql = {
-    enable = false;
+    enable = true;
     package = pkgs.mariadb;
     settings = {
       mysqld = {
