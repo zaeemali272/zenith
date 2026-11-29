@@ -1,5 +1,10 @@
 { pkgs, vars, ... }:
 
+let
+  zenithSession = pkgs.writeShellScript "zenith-session" ''
+    exec start-hyprland >/dev/null 2>&1
+  '';
+in
 {
   users.users.${vars.user} = {
     isNormalUser = true;
@@ -18,11 +23,11 @@
     settings = {
       terminal.vt = 1;
       default_session = {
-        command = "${pkgs.greetd}/bin/agreety --cmd \"sh -c 'exec start-hyprland >/dev/null 2>&1'\"";
+        command = "${pkgs.greetd}/bin/agreety --cmd ${zenithSession}";
         user = "greeter";
       };
       initial_session = {
-        command = "sh -c 'exec start-hyprland >/dev/null 2>&1'";
+        command = "${zenithSession}";
         user = vars.user;
       };
     };
