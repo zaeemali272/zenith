@@ -1,5 +1,23 @@
 { pkgs, ... }:
 
+let
+  daedricMorrowindPlymouth = pkgs.stdenv.mkDerivation {
+    pname = "daedric-morrowind-plymouth";
+    version = "unstable-2026-11-29";
+    src = pkgs.fetchFromGitHub {
+      owner = "numbpill3d";
+      repo = "daedric-morrowind-plymouth";
+      rev = "a22db5d94f03bb2c43e6200928be956089c79948";
+      sha256 = "1gf4349qlpqrzpfm4fg8gbh44iv34d8xcaif7idmmbn1qqvkrqjw";
+    };
+    installPhase = ''
+      mkdir -p $out/share/plymouth/themes/daedric-morrowind
+      cp -r ./* $out/share/plymouth/themes/daedric-morrowind/
+      substituteInPlace $out/share/plymouth/themes/daedric-morrowind/daedric-morrowind.plymouth \
+        --replace-fail "/usr/share/plymouth/themes/daedric-morrowind" "$out/share/plymouth/themes/daedric-morrowind"
+    '';
+  };
+in
 {
   boot.loader.systemd-boot.enable = true;
 
@@ -16,10 +34,15 @@
   boot.initrd.verbose = false;
   boot.initrd.systemd.enable = true;
 
-  # Clean graphical boot & shutdown splash (hides raw TTY & Hyprland startup flash)
+  # Dark Morrowind Daedric Plymouth boot & shutdown splash (hides raw TTY & Lenovo logo)
   boot.plymouth = {
     enable = true;
-    theme = "bgrt";
+    theme = "daedric-morrowind";
+    themePackages = [ daedricMorrowindPlymouth ];
+    extraConfig = ''
+      ShowDelay=0
+      DeviceTimeout=2
+    '';
   };
 
   # Prevent "watchdog0: watchdog did not stop!" delay/message on shutdown/reboot
