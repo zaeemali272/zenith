@@ -16,12 +16,13 @@
   services.greetd = {
     enable = true;
     settings = {
+      terminal.vt = 1;
       default_session = {
-        command = "${pkgs.greetd}/bin/agreety --cmd start-hyprland";
+        command = "${pkgs.greetd}/bin/agreety --cmd \"sh -c 'exec start-hyprland >/dev/null 2>&1'\"";
         user = "greeter";
       };
       initial_session = {
-        command = "start-hyprland";
+        command = "sh -c 'exec start-hyprland >/dev/null 2>&1'";
         user = vars.user;
       };
     };

@@ -62,5 +62,7 @@ in
     "systemd.show_status=false"
     "systemd.log_level=crit"
     "vt.global_cursor_default=0"
+    "console=tty2"
+    "8250.nr_uarts=0"
   ];
 }
