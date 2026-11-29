@@ -9,7 +9,7 @@
     
     settings = {
       add_newline = true;
-      scan_timeout = 10;
+      scan_timeout = 300;
       palette = "zenith";
 
       palettes.zenith = {

@@ -22,9 +22,10 @@ detect_hardware() {
         VIRT=$(systemd-detect-virt)
         log "Virtualization detected: $VIRT"
         case "$VIRT" in
-            oracle) HARDWARE_PKGS+=("virtualbox-guest-utils") ;;
-            vmware) HARDWARE_PKGS+=("open-vm-tools" "xf86-video-vmware") ;;
-            kvm|qemu) HARDWARE_PKGS+=("qemu-guest-agent") ;;
+            oracle) HARDWARE_PKGS+=("virtualbox-guest-utils" "mesa") ;;
+            vmware) HARDWARE_PKGS+=("open-vm-tools" "xf86-video-vmware" "mesa") ;;
+            kvm|qemu) HARDWARE_PKGS+=("qemu-guest-agent" "mesa") ;;
+            *) HARDWARE_PKGS+=("mesa") ;;
         esac
     fi
 

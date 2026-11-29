@@ -31,8 +31,10 @@ in
     "i915.enable_fbc=1" # Framebuffer compression for display power savings
   ];
 
-  # AMD-specific kernel modules
-  boot.initrd.kernelModules = lib.optionals isAmd [ "amdgpu" ];
+  # Early KMS in initrd so Plymouth renders immediately on boot
+  boot.initrd.kernelModules =
+    (lib.optionals isIntel [ "i915" ])
+    ++ (lib.optionals isAmd [ "amdgpu" ]);
 
   # NVIDIA-specific configuration
   services.xserver.videoDrivers = lib.optionals isNvidia [ "nvidia" ];
