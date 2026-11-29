@@ -68,9 +68,6 @@ hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 hl.window_rule({ match = { title = "^()$" }, float = true })
 hl.window_rule({ match = { class = "^()$" }, float = true })
 
--- Titles without a hyphen (usually not main apps)
-hl.window_rule({ match = { title = "^(?!.* - ).*$" }, float = true, center = true })
-
 -- Picture in picture
 hl.window_rule({
     match             = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },

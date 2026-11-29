@@ -12,6 +12,8 @@ end
 
 if test -z "$DISPLAY" -a -z "$WAYLAND_DISPLAY" -a (tty) = "/dev/tty1"
     if type -q systemd-detect-virt; and systemd-detect-virt -q
+        set -gx LIBGL_ALWAYS_SOFTWARE 1
+        set -gx AQ_NO_MODIFIERS 1
         set -gx WLR_RENDERER_ALLOW_SOFTWARE 1
         set -gx WLR_NO_HARDWARE_CURSORS 1
     end
