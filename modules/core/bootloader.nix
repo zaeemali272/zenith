@@ -1,58 +1,20 @@
 { pkgs, ... }:
 
 let
-  zenithPlymouth = pkgs.stdenv.mkDerivation {
-    pname = "zenith-plymouth";
-    version = "1.0.0";
-    dontUnpack = true;
+  daedricMorrowindPlymouth = pkgs.stdenv.mkDerivation {
+    pname = "daedric-morrowind-plymouth";
+    version = "unstable-2026-11-29";
+    src = pkgs.fetchFromGitHub {
+      owner = "numbpill3d";
+      repo = "daedric-morrowind-plymouth";
+      rev = "a22db5d94f03bb2c43e6200928be956089c79948";
+      sha256 = "1gf4349qlpqrzpfm4fg8gbh44iv34d8xcaif7idmmbn1qqvkrqjw";
+    };
     installPhase = ''
-      mkdir -p $out/share/plymouth/themes/zenith
-
-      # 1x1 white pixel PNG (67 bytes) scaled by Plymouth script for a zero-overhead progress bar
-      printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xff\xff?\x00\x05\xfe\x02\xfe\xdc\xccY\xe7\x00\x00\x00\x00IEND\xaeB`\x82' \
-        > $out/share/plymouth/themes/zenith/pixel.png
-
-      cat > $out/share/plymouth/themes/zenith/zenith.plymouth <<EOF
-[Plymouth Theme]
-Name=zenith
-Description=Ultra-light pitch-black Zenith boot/shutdown splash
-ModuleName=script
-
-[script]
-ImageDir=$out/share/plymouth/themes/zenith
-ScriptFile=$out/share/plymouth/themes/zenith/zenith.script
-EOF
-
-      cat > $out/share/plymouth/themes/zenith/zenith.script <<'EOF'
-Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
-Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
-
-screen_w = Window.GetWidth();
-screen_h = Window.GetHeight();
-
-bar_w = Math.Int(screen_w * 0.22);
-bar_h = 2;
-bar_x = Math.Int((screen_w - bar_w) / 2);
-bar_y = Math.Int(screen_h * 0.82);
-
-px = Image("pixel.png");
-
-track_img = px.Scale(bar_w, bar_h);
-track_sprite = Sprite(track_img);
-track_sprite.SetPosition(bar_x, bar_y, 10);
-track_sprite.SetOpacity(0.18);
-
-fill_sprite = Sprite();
-fill_sprite.SetPosition(bar_x, bar_y, 11);
-fill_sprite.SetOpacity(0.85);
-
-fun progress_callback(duration, progress) {
-    w = Math.Int(bar_w * progress);
-    if (w < 4) w = 4;
-    fill_sprite.SetImage(px.Scale(w, bar_h));
-}
-Plymouth.SetBootProgressFunction(progress_callback);
-EOF
+      mkdir -p $out/share/plymouth/themes/daedric-morrowind
+      cp -r ./* $out/share/plymouth/themes/daedric-morrowind/
+      substituteInPlace $out/share/plymouth/themes/daedric-morrowind/daedric-morrowind.plymouth \
+        --replace-fail "/usr/share/plymouth/themes/daedric-morrowind" "$out/share/plymouth/themes/daedric-morrowind"
     '';
   };
 in
@@ -72,14 +34,14 @@ in
   boot.initrd.verbose = false;
   boot.initrd.systemd.enable = true;
 
-  # Ultra-light pitch-black Zenith Plymouth splash (covers activation/shutdown without heavy assets)
+  # Dark Morrowind Daedric Plymouth splash (697 KiB total; DeviceTimeout=5 lets i915 DRM attach)
   boot.plymouth = {
     enable = true;
-    theme = "zenith";
-    themePackages = [ zenithPlymouth ];
+    theme = "daedric-morrowind";
+    themePackages = [ daedricMorrowindPlymouth ];
     extraConfig = ''
       ShowDelay=0
-      DeviceTimeout=0
+      DeviceTimeout=5
     '';
   };
 
