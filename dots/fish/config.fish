@@ -10,8 +10,15 @@ if type -q starship
     starship init fish | source
 end
 
-if test -z "$DISPLAY" -a (tty) = "/dev/tty1"
-    exec start-hyprland >/dev/null 2>&1
+if test -z "$DISPLAY" -a -z "$WAYLAND_DISPLAY" -a (tty) = "/dev/tty1"
+    if type -q systemd-detect-virt; and systemd-detect-virt -q
+        set -gx WLR_RENDERER_ALLOW_SOFTWARE 1
+        set -gx WLR_NO_HARDWARE_CURSORS 1
+    end
+    if type -q start-hyprland
+        start-hyprland >/tmp/hyprland-tty1.log 2>&1
+        echo "start-hyprland exited ($status). Check /tmp/hyprland-tty1.log"
+    end
 end
 
 set -Ux GTK_THEME dynamic-materia-dark
