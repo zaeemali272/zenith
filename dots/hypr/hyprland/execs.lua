@@ -14,6 +14,11 @@ hl.on("hyprland.start", function()
     -- Session environment, systemd target and desktop portals (screen sharing)
     hl.exec_cmd("dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
+
+    -- Start the shell & lock immediately so the desktop isn't exposed on login
+    start_once("(^|/)(\\.?)(quickshell|caelestia-shell)(-wra)?( |$)", "zenith shell start")
+    hl.exec_cmd([[for _ in $(seq 1 100); do if hyprctl globalshortcuts 2>/dev/null | grep -E -q '(zenith|caelestia|quickshell):lock'; then active="$(cat ~/.config/zenith/active-shell 2>/dev/null || echo zenith)"; if [ "$active" = "caelestia" ]; then hyprctl dispatch global caelestia:lock; elif [ "$active" = "end-4" ]; then hyprctl dispatch global quickshell:lock; else hyprctl dispatch global zenith:lock || quickshell ipc --any-display call zenith:lock lock; fi; break; fi; sleep 0.05; done]])
+
     hl.exec_cmd("systemctl --user start hyprland-session.target")
     hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
 
@@ -43,12 +48,6 @@ hl.on("hyprland.start", function()
     -- start_once("^nectarlink-desktop", "nectarlink-desktop --minimized")
 
     hl.exec_cmd("hyprctl setcursor " .. vars.cursorTheme .. " " .. vars.cursorSize)
-
-    -- Shell, then lock as soon as it is listening so a login never shows the
-    -- desktop before a password. The lock screen is part of the shell, so it
-    -- has to wait for the shell's global shortcuts to appear.
-    start_once("(^|/)(\\.?)(quickshell|caelestia-shell)(-wra)?( |$)", "zenith shell start")
-    hl.exec_cmd([[for _ in $(seq 1 20); do sleep 0.5; if hyprctl globalshortcuts 2>/dev/null | grep -E -q '(zenith|caelestia|quickshell):lock'; then active="$(cat ~/.config/zenith/active-shell 2>/dev/null || echo zenith)"; if [ "$active" = "caelestia" ]; then hyprctl dispatch 'hl.dsp.global("caelestia:lock")'; elif [ "$active" = "end-4" ]; then hyprctl dispatch 'hl.dsp.global("quickshell:lock")'; else hyprctl dispatch 'hl.dsp.global("zenith:lock")'; fi; break; fi; done]])
 end)
 
 -- Picture-in-picture windows: float, shrink to a corner, keep aspect ratio

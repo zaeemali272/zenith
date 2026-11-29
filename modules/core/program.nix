@@ -9,7 +9,7 @@
     loginShellInit = ''
       if test -z "$DISPLAY" -a -z "$WAYLAND_DISPLAY"
         if string match -q "*/tty1" (tty)
-          exec start-hyprland
+          exec start-hyprland >/dev/null 2>&1
         end
       end
     '';

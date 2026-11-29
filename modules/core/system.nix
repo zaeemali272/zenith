@@ -5,6 +5,13 @@
   i18n.defaultLocale = vars.locale;
   systemd.oomd.enable = true;
 
+  # Fast shutdown & reboot (avoid 90s service stop timeouts)
+  systemd.settings.Manager = {
+    DefaultTimeoutStopSec = "5s";
+    DefaultTimeoutStartSec = "10s";
+    ShutdownWatchdogSec = "10s";
+  };
+
   zramSwap = {
     enable = true;
     algorithm = "zstd";
