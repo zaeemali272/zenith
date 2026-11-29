@@ -898,11 +898,11 @@
         "quickshell": "quickshell_4"
       },
       "locked": {
-        "lastModified": 1795797238,
-        "narHash": "sha256-3ailvFVG38wJc6orilCoAu8RUcx9yddVbbxkv6GrelY=",
+        "lastModified": 1795961312,
+        "narHash": "sha256-g42hMKVyojO7WZDduQGTEYMiMl/0tEQPKliL5qcLtts=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "55ef5bb0e4c2ebf1dab8e6485c3b1703264b9916",
+        "rev": "cbe84ec4ba879721645cde24a5dc62de68a94afc",
         "type": "github"
       },
       "original": {
