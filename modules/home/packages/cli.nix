@@ -6,6 +6,7 @@
     dua
     eza
     fzf
+    ncdu
     zoxide
     fastfetch
     krabby
