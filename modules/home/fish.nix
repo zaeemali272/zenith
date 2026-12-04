@@ -4,7 +4,7 @@
   programs.fish = {
     enable = true;
     shellAliases = {
-      neofetch = "zenfetch";
+      neofetch = "catfetch";
       ls = "eza --icons";
       ll = "eza -la --icons --git";
       tree = "eza --tree --icons";
@@ -37,26 +37,26 @@
         direnv hook fish | source
       end
 
-      # Run Zenith Fetch on initial interactive launch
+      # Run Catfetch on initial interactive launch
       if status is-interactive
         if test -z "$NVIM" -a -z "$YAZI_LEVEL" -a -z "$RANGER_LEVEL" -a "$TERM" != "dumb"
           set -l current_tty (tty 2>/dev/null)
           if test -n "$current_tty" -a "$current_tty" != "not a tty"
-            if test "$ZENFETCH_TTY" != "$current_tty"
-              set -gx ZENFETCH_TTY "$current_tty"
-              set -g ZENFETCH_SHOWN 1
-              if type -q zenfetch
-                zenfetch
-              else if test -x ~/.local/bin/zenfetch
-                ~/.local/bin/zenfetch
+            if test "$CATFETCH_TTY" != "$current_tty"
+              set -gx CATFETCH_TTY "$current_tty"
+              set -g CATFETCH_SHOWN 1
+              if type -q catfetch
+                catfetch
+              else if test -x ~/.local/bin/catfetch
+                ~/.local/bin/catfetch
               end
             end
-          else if not set -q ZENFETCH_SHOWN
-            set -g ZENFETCH_SHOWN 1
-            if type -q zenfetch
-              zenfetch
-            else if test -x ~/.local/bin/zenfetch
-              ~/.local/bin/zenfetch
+          else if not set -q CATFETCH_SHOWN
+            set -g CATFETCH_SHOWN 1
+            if type -q catfetch
+              catfetch
+            else if test -x ~/.local/bin/catfetch
+              ~/.local/bin/catfetch
             end
           end
         end
