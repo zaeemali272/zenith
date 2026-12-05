@@ -33,15 +33,16 @@ in
   boot.consoleLogLevel = 0;
   boot.initrd.verbose = false;
   boot.initrd.systemd.enable = true;
+  boot.initrd.compressor = "lz4";
 
-  # Dark Morrowind Daedric Plymouth splash (697 KiB total; DeviceTimeout=5 lets i915 DRM attach)
+  # Dark Morrowind Daedric Plymouth splash (697 KiB total; DeviceTimeout=1 caps DRM wait)
   boot.plymouth = {
     enable = true;
     theme = "daedric-morrowind";
     themePackages = [ daedricMorrowindPlymouth ];
     extraConfig = ''
       ShowDelay=0
-      DeviceTimeout=5
+      DeviceTimeout=1
     '';
   };
 
