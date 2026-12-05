@@ -34,7 +34,7 @@ Zenith is organized into three modular repositories:
     <td colspan="1"><img src="assets/screenshots/control-center.png" alt="Control Center"></td>
     <td colspan="1"><img src="assets/screenshots/wallpaper.png" alt="Wallpaper Selector"></td>
     <td colspan="1" align="center"><img src="assets/screenshots/power-profile.png" alt="Power Profile"></td>
-    <td colspan="1" align="center"><img src="assets/screenshots/bluetooth.png" alt="Bluetooth Manager"></td>
+    <td colspan="1" align="center"><img src="assets/screenshots/bluetooth.png" alt="Bluetooth Manager"></td>the 
   </tr>
 </table>
 
