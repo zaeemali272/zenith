@@ -15,6 +15,13 @@
       };
     };
 
+    extraConfig.pipewire."92-quantum" = {
+      "context.properties" = {
+        "default.clock.quantum" = 1024;
+        "default.clock.min-quantum" = 512;
+      };
+    };
+
     extraConfig.pipewire."91-null-sinks" = {
       "context.objects" = [
         {

@@ -13,7 +13,7 @@
     pavucontrol
     losslesscut
     proton-vpn
-    vesktop
+    discord
   ];
 }
 
