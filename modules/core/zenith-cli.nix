@@ -364,11 +364,25 @@ let
       # the repo lives in ~/zenith/zenith-nixos, /etc/nixos or somewhere set by
       # $ZENITH_DIR.
 
-      BLUE=$'\033[1;34m'; GREEN=$'\033[1;32m'; RED=$'\033[1;31m'; YELLOW=$'\033[1;33m'; OFF=$'\033[0m'
-      step() { printf '%s==>%s %s\n' "$BLUE" "$OFF" "$*"; }
-      ok()   { printf '%s  ok%s %s\n' "$GREEN" "$OFF" "$*"; }
-      warn() { printf '%s  !!%s %s\n' "$YELLOW" "$OFF" "$*"; }
-      die()  { printf '%s error%s %s\n' "$RED" "$OFF" "$*" >&2; exit 1; }
+      BLUE=$'\033[1;34m'; GREEN=$'\033[1;32m'; RED=$'\033[1;31m'; YELLOW=$'\033[1;33m'; BOLD=$'\033[1m'; GRAY=$'\033[38;5;242m'; OFF=$'\033[0m'
+      _Z_START=$(date +%s)
+      _Z_STEPS=0
+      _Z_OKS=0
+      _Z_WARNS=0
+      _Z_FAILED=0
+      _z_footer() {
+        [ "$_Z_STEPS" -eq 0 ] && return 0
+        [ "$_Z_FAILED" -ne 0 ] && return 0
+        local elapsed=$(($(date +%s) - _Z_START))
+        local warn_str=""
+        [ "$_Z_WARNS" -gt 0 ] && warn_str=" │ ''${YELLOW}! ''${_Z_WARNS}''${OFF}"
+        printf '%s┗━ ∑%s %s✔ %d%s%s %s│ Finished at %s after %ds%s\n' "$GRAY" "$OFF" "$GREEN" "$_Z_OKS" "$OFF" "$warn_str" "$GRAY" "$(date +%H:%M:%S)" "$elapsed" "$OFF"
+      }
+      trap '_z_footer' EXIT
+      step() { _Z_STEPS=$((_Z_STEPS + 1)); printf '%s>%s %s%s%s\n' "$BLUE" "$OFF" "$BOLD" "$*" "$OFF"; }
+      ok()   { _Z_OKS=$((_Z_OKS + 1)); printf '  %s┃%s %s✔%s %s\n' "$GRAY" "$OFF" "$GREEN" "$OFF" "$*"; }
+      warn() { _Z_WARNS=$((_Z_WARNS + 1)); printf '  %s┃%s %s!%s %s\n' "$GRAY" "$OFF" "$YELLOW" "$OFF" "$*"; }
+      die()  { _Z_FAILED=1; printf '  %s┗━%s %s✘ error:%s %s\n' "$GRAY" "$OFF" "$RED" "$OFF" "$*" >&2; exit 1; }
 
       find_config() {
         for d in "''${ZENITH_DIR:-}" "$HOME/zenith/zenith" "$HOME/zenith" \
@@ -431,9 +445,15 @@ let
 
         gc)
           days="''${1:-7}"
-          step "removing generations older than ''${days}d"
-          sudo nix-collect-garbage --delete-older-than "''${days}d"
-          nix-collect-garbage --delete-older-than "''${days}d" || true
+          if [ "$days" = "0" ] || [ "$days" = "0d" ]; then
+            step "removing all old generations"
+            sudo nix-collect-garbage -d
+            nix-collect-garbage -d || true
+          else
+            step "removing generations older than ''${days}d"
+            sudo nix-collect-garbage --delete-older-than "''${days}d"
+            nix-collect-garbage --delete-older-than "''${days}d" || true
+          fi
           ok "done"
           ;;
 
@@ -454,9 +474,15 @@ let
           avail_start=$(get_avail)
 
           s=$(get_avail)
-          step "1/8: running Nix garbage collection (deleting generations older than ''${days}d)"
-          sudo nix-collect-garbage --delete-older-than "''${days}d" 2>/dev/null || nix-collect-garbage --delete-older-than "''${days}d" || true
-          nix-collect-garbage --delete-older-than "''${days}d" || true
+          if [ "$days" = "0" ] || [ "$days" = "0d" ]; then
+            step "1/8: running Nix garbage collection (deleting all old generations)"
+            sudo nix-collect-garbage -d 2>/dev/null || nix-collect-garbage -d || true
+            nix-collect-garbage -d 2>/dev/null || true
+          else
+            step "1/8: running Nix garbage collection (deleting generations older than ''${days}d)"
+            sudo nix-collect-garbage --delete-older-than "''${days}d" 2>/dev/null || nix-collect-garbage --delete-older-than "''${days}d" || true
+            nix-collect-garbage --delete-older-than "''${days}d" || true
+          fi
           e=$(get_avail); d=$((e - s)); [ "$d" -lt 0 ] && d=0
           ok "generations cleaned (freed $(fmt_bytes "$d"))"
 
