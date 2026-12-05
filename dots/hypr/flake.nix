@@ -71,7 +71,7 @@
               glib
               wayland
               direnv
-              tesseract
+              (tesseract.override { enableLanguages = [ "eng" ]; })
             ];
 
             systemd.user.targets.hyprland-session.Unit = {

@@ -253,7 +253,7 @@ let
         # 1) Known heavy pull-ins
         bloat_rules = [
             ("libguestfs-appliance", "Pulled by guestfs-tools/libguestfs; remove guestfs-tools if you don't inspect VM disk images."),
-            ("all", "Tesseract OCR all-languages bundle (~1 GiB); use tesseractWithLanguages { languages = [ \"eng\" ]; }."),
+            ("all", "Tesseract OCR all-languages bundle (~1 GiB); use tesseract.override { enableLanguages = [ \"eng\" ]; }."),
             ("source", "Pulled by steam-run -> proton-ge-bin (~1.4 GiB); drop proton-ge-bin/steam-run if unused."),
             ("mbrola-voices", "Pulled by speech-dispatcher (~645 MiB); disable speechd if you don't use TTS/screen readers."),
             ("wine-wow64", "Wine (~671 MiB); remove if you no longer run Windows apps directly."),

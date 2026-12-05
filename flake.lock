@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795759068,
-        "narHash": "sha256-FVunQNtZCr6d+y5hbpR2N8YzGg+I7ibe7snfNb+YsJU=",
+        "lastModified": 1796493405,
+        "narHash": "sha256-qzqR7118tVaX9WtSdp3qlnJP1DZ41g8Pcpemo6Cr7G0=",
         "owner": "zaeemali272",
         "repo": "Hyprland-dots",
-        "rev": "93b5de6cef2ca1b493f2842a257904dec2b6200a",
+        "rev": "cca47ec733dcd625ec20f39f37b45902191c5118",
         "type": "github"
       },
       "original": {
