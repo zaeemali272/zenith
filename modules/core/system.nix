@@ -15,6 +15,9 @@
   # Don't block boot waiting for network online
   systemd.services.NetworkManager-wait-online.enable = false;
 
+  # Disable speech-dispatcher (saves ~645 MiB mbrola-voices)
+  services.speechd.enable = false;
+
   zramSwap = {
     enable = true;
     algorithm = "zstd";

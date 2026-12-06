@@ -1,0 +1,3 @@
+vars.nix merge=ours
+hosts/** merge=ours
+local/** merge=ours

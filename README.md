@@ -159,12 +159,14 @@ The `zenith` CLI tool manages your desktop environment and operating system:
 
 ```bash
 # System Operations (Dual-Distro)
+zenith check [--no-clean]           # Clean, inspect store/boot/logs, and audit package bloat (btop-style)
+zenith size [--ncdu [path]]         # Inspect Nix store usage, dependency chains, or launch ncdu
 zenith doctor                       # 10-point system health & diagnostic check
 zenith rebuild [switch|boot|test]   # Rebuild system configuration (NixOS: nh/nixos-rebuild; Arch: yay/pacman)
-zenith update                       # Pull repository updates and rebuild
+zenith update [--rebuild|--check]   # Pull upstream updates (and optionally update flake inputs + rebuild)
 zenith rollback                     # Boot previous NixOS generation
 zenith gc [days]                    # Garbage collect old generations / package cache
-zenith clean [days]                 # Deep disk cleanup (temp files, cache, journalctl, store)
+zenith clean [days]                 # 8-step deep disk cleanup (GC, temp files, caches, journals, docker, store)
 zenith where                        # Print active configuration directory
 
 # Desktop Shell Management
@@ -181,6 +183,13 @@ zenith wallpaper -f <path>          # Set wallpaper via awww and regenerate colo
 zenith clipboard [-d]               # Clipboard history picker via Fuzzel
 zenith emoji                        # Emoji and glyph picker
 ```
+
+### Customizing Locally Without Pushing
+
+You can modify your local clone freely and still run `zenith update --rebuild` without pushing your changes:
+- `update.sh` automatically commits uncommitted local edits (`local: machine configuration`) before merging upstream so nothing is overwritten.
+- `vars.nix`, `hosts/**`, and `local/**` are protected by `merge=ours` in `.gitattributes` (with `git config merge.ours.driver true` enabled automatically by `update.sh`), so upstream updates never overwrite your machine identity or host overrides.
+- To add your own packages or overrides cleanly, put them inside `hosts/<hostname>/` — they stay untouched across updates.
 
 ---
 

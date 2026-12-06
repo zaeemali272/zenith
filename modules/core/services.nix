@@ -52,21 +52,21 @@
         if [ -d "$ZENITH_DIR/zenith/dots/hypr" ]; then
           if [ ! -e "$HYPR_DIR" ] && [ ! -L "$HYPR_DIR" ]; then
             ln -sf "$ZENITH_DIR/zenith/dots/hypr" "$HYPR_DIR"
+            $FIND "$ZENITH_DIR/zenith/dots/hypr" -type f \( -name "*.sh" -o -name "*.py" \) -exec $CHMOD +x {} + 2>/dev/null || true
           fi
-          $FIND "$ZENITH_DIR/zenith/dots/hypr" -type f \( -name "*.sh" -o -name "*.py" \) -exec $CHMOD +x {} + 2>/dev/null || true
         elif [ -d "$ZENITH_DIR/Hyprland-dots" ]; then
           if [ ! -e "$HYPR_DIR" ] && [ ! -L "$HYPR_DIR" ]; then
             ln -sf "$ZENITH_DIR/Hyprland-dots" "$HYPR_DIR"
+            $FIND "$ZENITH_DIR/Hyprland-dots" -type f \( -name "*.sh" -o -name "*.py" \) -exec $CHMOD +x {} + 2>/dev/null || true
           fi
-          $FIND "$ZENITH_DIR/Hyprland-dots" -type f \( -name "*.sh" -o -name "*.py" \) -exec $CHMOD +x {} + 2>/dev/null || true
         fi
 
         # Ensure Quickshell symlink exists if local repo exists and link is missing
         if [ -d "$ZENITH_DIR/zenith-shell" ]; then
           if [ ! -e "$QUICKSHELL_DIR" ] && [ ! -L "$QUICKSHELL_DIR" ]; then
             ln -sf "$ZENITH_DIR/zenith-shell" "$QUICKSHELL_DIR"
+            $FIND "$ZENITH_DIR/zenith-shell" -type f \( -name "*.sh" -o -name "*.py" \) -exec $CHMOD +x {} + 2>/dev/null || true
           fi
-          $FIND "$ZENITH_DIR/zenith-shell" -type f \( -name "*.sh" -o -name "*.py" \) -exec $CHMOD +x {} + 2>/dev/null || true
         fi
 
         # Restore user ownership and ensure app data directories are fully writable

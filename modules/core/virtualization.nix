@@ -52,7 +52,6 @@
     spice-protocol
     virtio-win
     win-spice
-    guestfs-tools
     dnsmasq
     dmidecode
   ];
