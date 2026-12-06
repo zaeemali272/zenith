@@ -142,6 +142,26 @@
         "type": "github"
       }
     },
+    "catfetch": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796410288,
+        "narHash": "sha256-VIv/Zaz5aizY+ehgwHX20OdsxXx+wElMAH1SJ34onFA=",
+        "owner": "zaeemali272",
+        "repo": "catfetch",
+        "rev": "7ff80b0609ebb7350f7f361557753dec3c80d00f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zaeemali272",
+        "repo": "catfetch",
+        "type": "github"
+      }
+    },
     "end-4-dots": {
       "flake": false,
       "locked": {
@@ -785,6 +805,7 @@
         "antigravity-nix": "antigravity-nix",
         "caelestia-cli": "caelestia-cli",
         "caelestia-shell": "caelestia-shell_2",
+        "catfetch": "catfetch",
         "end-4-dots": "end-4-dots",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
