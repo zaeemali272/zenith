@@ -1,5 +1,6 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   home.packages = with pkgs; [
+    inputs.catfetch.packages.${pkgs.stdenv.hostPlatform.system}.default
     ripgrep
     fd
     jq

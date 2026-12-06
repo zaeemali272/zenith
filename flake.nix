@@ -28,6 +28,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    catfetch = {
+      url = "github:zaeemali272/catfetch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     hyprland-dots = {
       url = "path:./dots/hypr";
       inputs.nixpkgs.follows = "nixpkgs";
