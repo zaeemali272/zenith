@@ -21,6 +21,7 @@
         for b in discord Discord; do
           if [ -e "$out/bin/$b" ]; then
             wrapProgram "$out/bin/$b" \
+              --unset NIXOS_OZONE_WL \
               --add-flags "--ozone-platform=x11 --disable-features=Vulkan"
           fi
         done
