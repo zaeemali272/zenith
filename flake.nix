@@ -29,7 +29,7 @@
     };
 
     hyprland-dots = {
-      url = "github:zaeemali272/Hyprland-dots";
+      url = "path:./dots/hypr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -309,18 +309,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1796500950,
-        "narHash": "sha256-WobRHHvAtLjxj0PEq2U9x1OnHWNbXC0d2FJrXJQ/57I=",
-        "owner": "zaeemali272",
-        "repo": "Hyprland-dots",
-        "rev": "65e9f65be30440dfea020ae9a7304b8b2cb6440a",
-        "type": "github"
+        "path": "./dots/hypr",
+        "type": "path"
       },
       "original": {
-        "owner": "zaeemali272",
-        "repo": "Hyprland-dots",
-        "type": "github"
-      }
+        "path": "./dots/hypr",
+        "type": "path"
+      },
+      "parent": []
     },
     "hyprland-guiutils": {
       "inputs": {

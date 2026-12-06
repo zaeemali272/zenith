@@ -31,9 +31,8 @@ in
   boot.tmp.cleanOnBoot = true;
 
   boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
-  boot.initrd.systemd.enable = true;
   boot.initrd.compressor = "lz4";
+  boot.initrd.checkJournalingFS = false;
 
   # Dark Morrowind Daedric Plymouth splash (697 KiB total; DeviceTimeout=1 caps DRM wait)
   boot.plymouth = {

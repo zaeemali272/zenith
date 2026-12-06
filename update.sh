@@ -64,16 +64,23 @@ if [ "$BEHIND" != "0" ]; then
     if git merge --no-edit "$REMOTE/$BRANCH" >/dev/null 2>&1; then
         ok "merged, your machine files untouched"
     else
+        # Auto-resolve flake.lock conflicts in favour of upstream (re-locked below anyway)
+        if git diff --name-only --diff-filter=U | grep -qx 'flake.lock'; then
+            git checkout --theirs flake.lock >/dev/null 2>&1 || true
+            git add flake.lock >/dev/null 2>&1 || true
+        fi
         CONFLICTS="$(git diff --name-only --diff-filter=U)"
         if [ -z "$CONFLICTS" ]; then
-            die "merge failed; run 'git merge $REMOTE/$BRANCH' to see why"
+            git commit --no-edit -q >/dev/null 2>&1 || true
+            ok "merged, your machine files untouched"
+        else
+            warn "conflicts that need you:"
+            printf '%s\n' "$CONFLICTS" | sed 's/^/     /'
+            echo
+            echo "  Resolve them, then:  git add <files> && git commit"
+            echo "  Or abandon this update:  git merge --abort"
+            exit 1
         fi
-        warn "conflicts that need you:"
-        printf '%s\n' "$CONFLICTS" | sed 's/^/     /'
-        echo
-        echo "  Resolve them, then:  git add <files> && git commit"
-        echo "  Or abandon this update:  git merge --abort"
-        exit 1
     fi
 fi
 
