@@ -28,11 +28,9 @@ let
     "layers.acceleration.disabled" = false;
     "browser.preferences.defaultPerformanceSettings.enabled" = true;
     "gfx.webrender.all" = true;
-    "gfx.webrender.compositor" = true;
+    "gfx.webrender.compositor" = false;
     "media.ffmpeg.vaapi.enabled" = true;
     "media.hardware-video-decoding.enabled" = true;
-    "media.hardware-video-decoding.force-enabled" = true;
-    "media.rdd-ffmpeg.enabled" = true;
     "widget.use-aspect-ratio" = true;
     "accessibility.force_disabled" = 1;
   };
