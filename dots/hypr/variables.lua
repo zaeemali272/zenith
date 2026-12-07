@@ -31,7 +31,7 @@ return {
     blurSpecialWs              = false,
     blurPopups                 = false,
     blurInputMethods           = false,
-    blurSize                   = 8,
+    blurSize                   = 4,
     blurPasses                 = 1,
     blurXray                   = false,
 

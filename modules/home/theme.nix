@@ -33,6 +33,11 @@
       name = lib.mkForce "Bibata-Modern-Classic";
       package = lib.mkForce pkgs.bibata-cursors;
     };
+    font = {
+      name = lib.mkForce "Noto Sans";
+      size = lib.mkForce 10;
+      package = lib.mkForce pkgs.noto-fonts;
+    };
   };
 
   dconf.settings = {
@@ -41,6 +46,8 @@
       gtk-theme = "Orchis-Dark";
       icon-theme = "Reversal-dark";
       cursor-theme = "Bibata-Modern-Classic";
+      font-name = "Noto Sans 10";
+      monospace-font-name = "JetBrainsMono Nerd Font 10";
     };
   };
 
