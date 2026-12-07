@@ -3,6 +3,8 @@ local vars = require("variables")
 hl.config({
     decoration = {
         rounding = vars.windowRounding,
+        dim_inactive = true,
+        dim_strength = 0.22,
 
         blur = {
             enabled           = vars.blurEnabled,

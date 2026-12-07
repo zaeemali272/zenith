@@ -71,11 +71,15 @@ hl.window_rule({ match = { class = "^()$" }, float = true })
 -- Picture in picture
 hl.window_rule({
     match             = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
-    move              = "(monitor_w*0.744) (monitor_h*0.739)",
-    size              = "(monitor_w*0.25) (monitor_h*0.25)",
+    move              = "(monitor_w*0.688) (monitor_h*0.688)",
+    size              = "(monitor_w*0.30) (monitor_h*0.30)",
     pin               = true,
     float             = true,
     keep_aspect_ratio = true,
+    no_dim            = true,
+    no_initial_focus  = true,
+    no_anim           = true,
+    opaque            = true,
 })
 
 -- Global blur configuration (Your preference: disable global blur, but re-enable for specific tags)

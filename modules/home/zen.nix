@@ -29,6 +29,7 @@ let
     "browser.preferences.defaultPerformanceSettings.enabled" = true;
     "gfx.webrender.all" = true;
     "gfx.webrender.compositor" = false;
+    "gfx.webrender.max-partial-present-rects" = 0;
     "media.ffmpeg.vaapi.enabled" = true;
     "media.hardware-video-decoding.enabled" = true;
     "widget.use-aspect-ratio" = true;
