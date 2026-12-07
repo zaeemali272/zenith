@@ -165,19 +165,17 @@
     "end-4-dots": {
       "flake": false,
       "locked": {
-        "lastModified": 1794714268,
-        "narHash": "sha256-lFtbHO5elWs0OTW9ZYwOHu4uU1ZXx/vNxfBuICPqae8=",
-        "ref": "refs/heads/main",
-        "rev": "21733c3ca7f4edc20faafedea844dc96002c6f7f",
-        "revCount": 6342,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/end-4/dots-hyprland.git"
+        "lastModified": 1795655446,
+        "narHash": "sha256-TTSZdnzDIVp1KeYiG2S6++JKqsRBcG+veggzKhPz0vo=",
+        "owner": "pctrade",
+        "repo": "end4-pC",
+        "rev": "fdbcc083bc524ee8ec14251916740892ec7676c5",
+        "type": "github"
       },
       "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/end-4/dots-hyprland.git"
+        "owner": "pctrade",
+        "repo": "end4-pC",
+        "type": "github"
       }
     },
     "flake-compat": {
