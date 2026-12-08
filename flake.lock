@@ -922,11 +922,11 @@
         "quickshell": "quickshell_4"
       },
       "locked": {
-        "lastModified": 1795961312,
-        "narHash": "sha256-g42hMKVyojO7WZDduQGTEYMiMl/0tEQPKliL5qcLtts=",
+        "lastModified": 1796723332,
+        "narHash": "sha256-Z7oPKc/wb1wFft9y7d3uTcbxpGvdrznoIbjfQkuQyeo=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "cbe84ec4ba879721645cde24a5dc62de68a94afc",
+        "rev": "ca372ed2f16139ae64b64a46dea071fc235d9f33",
         "type": "github"
       },
       "original": {
