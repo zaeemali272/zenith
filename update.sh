@@ -38,15 +38,30 @@ git fetch --quiet "$REMOTE" "$BRANCH" || die "could not reach $REMOTE"
 BEHIND="$(git rev-list --count "HEAD..$REMOTE/$BRANCH" 2>/dev/null || echo 0)"
 if [ "$BEHIND" = "0" ]; then
     ok "already up to date"
-    [ "$MODE" = "--rebuild" ] || exit 0
 else
     step "$BEHIND new commit(s):"
     git --no-pager log --oneline --no-decorate "HEAD..$REMOTE/$BRANCH" | head -15 | sed 's/^/     /'
 fi
 
 if [ "$MODE" = "--check" ]; then
-    step "files an update would touch:"
-    git --no-pager diff --name-only "HEAD..$REMOTE/$BRANCH" | sed 's/^/     /'
+    if [ "$BEHIND" != "0" ]; then
+        step "files an update would touch:"
+        git --no-pager diff --name-only "HEAD..$REMOTE/$BRANCH" | sed 's/^/     /'
+    fi
+    for sibling in zenith-shell zenith-cli; do
+        sib_dir="../$sibling"
+        if [ -d "$sib_dir/.git" ]; then
+            sib_branch="$(git -C "$sib_dir" symbolic-ref --quiet --short HEAD 2>/dev/null || echo master)"
+            if git -C "$sib_dir" fetch --quiet origin "$sib_branch" 2>/dev/null; then
+                sib_behind="$(git -C "$sib_dir" rev-list --count "HEAD..origin/$sib_branch" 2>/dev/null || echo 0)"
+                if [ "$sib_behind" = "0" ]; then
+                    ok "$sibling ($sib_branch) already up to date"
+                else
+                    step "$sibling ($sib_branch): $sib_behind new commit(s)"
+                fi
+            fi
+        fi
+    done
     exit 0
 fi
 
@@ -87,6 +102,28 @@ fi
 step "updating zenith-shell and hyprland-dots flake inputs"
 nix flake update zenith-shell hyprland-dots 2>/dev/null || true
 ok "flake inputs updated"
+
+# Pull sibling checkouts (zenith-shell, zenith-cli) in ~/zenith
+for sibling in zenith-shell zenith-cli; do
+    sib_dir="../$sibling"
+    if [ -d "$sib_dir/.git" ]; then
+        sib_branch="$(git -C "$sib_dir" symbolic-ref --quiet --short HEAD 2>/dev/null || echo master)"
+        step "updating $sibling ($sib_branch)"
+        if git -C "$sib_dir" pull --rebase --autostash origin "$sib_branch" >/dev/null 2>&1; then
+            git -C "$sib_dir" submodule update --init --recursive >/dev/null 2>&1 || true
+            ok "$sibling updated"
+        else
+            warn "could not update $sibling automatically"
+        fi
+    fi
+done
+
+[ "$MODE" = "--rebuild" ] || [ "$BEHIND" != "0" ] || true
+if [ "$MODE" != "--rebuild" ]; then
+    echo
+    ok "updated (run 'zenith rebuild' or './update.sh --rebuild' to apply NixOS changes)"
+    exit 0
+fi
 
 step "checking the configuration still evaluates"
 HOST="$(hostname)"
