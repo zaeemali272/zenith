@@ -6,13 +6,32 @@ DIR="${2:-}"
 
 send_notify() {
     local val="$1" tag="$2" msg="$3"
+    # Quickshell / Caelestia render native PipeWire & backlight OSDs directly;
+    # sending notify-send there spams duplicate regular notifications.
+    if pgrep -x quickshell >/dev/null 2>&1 || pgrep -f caelestia-shell >/dev/null 2>&1; then
+        return 0
+    fi
     if command -v notify-send >/dev/null 2>&1; then
-        notify-send \
+        local id_file="/tmp/zenith-osd-${tag}.id"
+        local rep_args=()
+        if [ -r "$id_file" ]; then
+            local prev_id
+            prev_id="$(cat "$id_file" 2>/dev/null || true)"
+            if [[ "$prev_id" =~ ^[0-9]+$ ]]; then
+                rep_args=(-r "$prev_id")
+            fi
+        fi
+        local new_id
+        new_id=$(notify-send \
+            -p "${rep_args[@]}" \
             -t 1000 \
             -h "int:value:$val" \
             -h "string:x-canonical-private-synchronous:$tag" \
             -h "string:category:$tag" \
-            "$msg" 2>/dev/null || true
+            "$msg" 2>/dev/null || true)
+        if [[ "$new_id" =~ ^[0-9]+$ ]]; then
+            printf '%s' "$new_id" > "$id_file"
+        fi
     fi
 }
 

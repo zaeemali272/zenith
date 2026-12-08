@@ -4,9 +4,11 @@ let
   end4-shell = pkgs.writeShellScriptBin "end4-shell" ''
     export QML_IMPORT_PATH="${pkgs.kdePackages.kirigami.unwrapped}/lib/qt-6/qml:${pkgs.kdePackages.syntax-highlighting}/lib/qt-6/qml:${pkgs.kdePackages.qtpositioning}/lib/qt-6/qml:${pkgs.kdePackages.qt5compat}/lib/qt-6/qml:${pkgs.kdePackages.qtmultimedia}/lib/qt-6/qml:${pkgs.kdePackages.qtsvg}/lib/qt-6/qml:/etc/profiles/per-user/$USER/lib/qt-6/qml:''${QML_IMPORT_PATH:-}"
     export PATH="${lib.makeBinPath [ pkgs.imagemagick pkgs.procps pkgs.coreutils ]}:$PATH"
-    SHELL_DIR="${inputs.end-4-dots}/dots/.config/quickshell/ii"
-    if [ -d "$HOME/zenith/end-4-dots/dots/.config/quickshell/ii" ]; then
-      SHELL_DIR="$HOME/zenith/end-4-dots/dots/.config/quickshell/ii"
+    SHELL_DIR="${inputs.end-4-dots}"
+    if [ -d "$HOME/zenith/end4-pC" ]; then
+      SHELL_DIR="$HOME/zenith/end4-pC"
+    elif [ -d "$HOME/zenith/end-4-dots" ]; then
+      SHELL_DIR="$HOME/zenith/end-4-dots"
     fi
     exec ${inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/quickshell -p "$SHELL_DIR" "$@"
   '';

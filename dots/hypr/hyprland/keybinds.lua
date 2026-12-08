@@ -280,7 +280,33 @@ create_bind(vars.kbGroupLockActive, hl.dsp.group.lock())
 -- Focus & move
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
     create_bind("SUPER + " .. dir, hl.dsp.focus({ direction = dir }))
-    create_bind("SUPER + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
+    create_bind("SUPER + SHIFT + " .. dir, function()
+        local a = hl.get_active_window()
+        if a and a.floating then
+            local m = hl.get_active_monitor()
+            if m and m.width and m.height and a.at and a.size then
+                local scale = (m.scale and m.scale > 0) and m.scale or 1
+                local mw = math.floor(m.width / scale)
+                local mh = math.floor(m.height / scale)
+                local res = m.reserved or { 0, 0, 0, 0 }
+                local gap = vars.windowGapsOut or 10
+                local min_x = math.floor(m.x + (res[1] or 0) + gap)
+                local max_x = math.floor(m.x + mw - (res[3] or 0) - gap - a.size.x)
+                local min_y = math.floor(m.y + (res[2] or 0) + gap)
+                local max_y = math.floor(m.y + mh - (res[4] or 0) - gap - a.size.y)
+                local nx = math.max(min_x, math.min(max_x, a.at.x))
+                local ny = math.max(min_y, math.min(max_y, a.at.y))
+                if dir == "left" then nx = min_x
+                elseif dir == "right" then nx = max_x
+                elseif dir == "up" then ny = min_y
+                elseif dir == "down" then ny = max_y
+                end
+                hl.dispatch(hl.dsp.window.move({ x = nx, y = ny, relative = false, window = "address:" .. a.address }))
+                return
+            end
+        end
+        hl.dispatch(hl.dsp.window.move({ direction = dir }))
+    end)
 end
 
 -- Resize

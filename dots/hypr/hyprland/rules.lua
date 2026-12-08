@@ -71,11 +71,15 @@ hl.window_rule({ match = { class = "^()$" }, float = true })
 -- Picture in picture
 hl.window_rule({
     match             = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
-    move              = "(monitor_w*0.744) (monitor_h*0.739)",
-    size              = "(monitor_w*0.25) (monitor_h*0.25)",
+    move              = "(monitor_w*0.688) (monitor_h*0.688)",
+    size              = "(monitor_w*0.30) (monitor_h*0.30)",
     pin               = true,
     float             = true,
     keep_aspect_ratio = true,
+    no_dim            = true,
+    no_initial_focus  = true,
+    no_anim           = true,
+    opaque            = true,
 })
 
 -- Global blur configuration (Your preference: disable global blur, but re-enable for specific tags)
@@ -264,6 +268,7 @@ create_tag(todo_app_tag, { workspace = "special:todo" })
 
 -- Opacity mappings (Your Custom App Rules)
 hl.window_rule({ match = { tag = "browser" }, opaque = true, no_blur = true, idle_inhibit = "fullscreen" })
+hl.window_rule({ match = { title = "^(Vesper Browser)$" }, opacity = "1.0 override", opaque = true, no_blur = true, idle_inhibit = "fullscreen" })
 hl.window_rule({ match = { tag = "terminal" }, opacity = "0.85 override 0.8 override", no_blur = false })
 hl.window_rule({ match = { tag = "projects" }, opacity = "0.98 override 0.95 override", no_blur = true })
 hl.window_rule({ match = { tag = "im" }, opacity = "0.95 override 0.9 override" })
@@ -329,11 +334,11 @@ hl.layer_rule({ match = { namespace = "launcher" }, animation = "popin 80%", blu
 -- Layer rules from your config
 hl.layer_rule({ match = { namespace = "(walker|selection|overview|anyrun|indicator.*|osk|hyprpicker|noanim)" }, animation = "noanim" })
 hl.layer_rule({ match = { namespace = "(gtk-layer-shell|notifications|osd)" }, blur = true })
-hl.layer_rule({ match = { namespace = "(notifications|osd)" }, ignore_alpha = 0.69 })
+hl.layer_rule({ match = { namespace = "(notifications|osd)" }, ignore_alpha = 0.05 })
 hl.layer_rule({ match = { namespace = "gtk4-layer-shell" }, animation = "noanim" })
 
 -- Zenith Shell surfaces (0-latency: custom fluid physics handled inside Quickshell)
-hl.layer_rule({ match = { namespace = "(controlcenter|quicksettings|zenith-menu|zenith-cheatsheet|zenith-dynamic-island-overlay)" }, no_anim = true, blur = true, ignore_alpha = 0.69 })
+hl.layer_rule({ match = { namespace = "(controlcenter|quicksettings|zenith-menu|zenith-cheatsheet|zenith-dynamic-island-overlay)" }, no_anim = true, blur = true, ignore_alpha = 0.05 })
 hl.layer_rule({ match = { namespace = "dismiss_overlay" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "(zenith|quickshell|caelestia|ii)-(border-exclusion|area-picker)" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "(zenith|quickshell|caelestia|ii)-(drawers|background)" }, animation = "fade" })

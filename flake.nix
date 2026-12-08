@@ -42,7 +42,7 @@
     caelestia-cli.url = "github:caelestia-dots/cli";
 
     end-4-dots = {
-      url = "git+https://github.com/end-4/dots-hyprland.git?submodules=1";
+      url = "github:pctrade/end4-pC";
       flake = false;
     };
   };

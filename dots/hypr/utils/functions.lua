@@ -74,7 +74,7 @@ local function move_actions(win)
         local monitor_height = screen.height / screen.scale
         local monitor_width  = screen.width / screen.scale
 
-        local scale_factor   = (monitor_height / 4) / win.size.y
+        local scale_factor   = (monitor_height * 0.28) / win.size.y
 
         local target_width   = win.size.x * scale_factor
         local target_height  = win.size.y * scale_factor
@@ -82,7 +82,7 @@ local function move_actions(win)
         local x_resize       = math.floor(math.max(200, target_width))
         local y_resize       = math.floor(math.max(150, target_height))
 
-        local offset         = math.min(monitor_width, monitor_height) * 0.03
+        local offset         = math.min(monitor_width, monitor_height) * 0.012
 
         local move_x         = math.floor(screen.x + monitor_width - x_resize - offset)
         local move_y         = math.floor(screen.y + monitor_height - y_resize - offset)
