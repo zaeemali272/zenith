@@ -73,7 +73,7 @@ in
       else
         if [ -d "$src_dir/.git" ]; then
           echo "[Dotfiles Sync] Updating $repo_name in $src_dir..."
-          $SU -s ${pkgs.bash}/bin/bash ${vars.user} -c "$GIT -C '$src_dir' pull --rebase origin main && $GIT -C '$src_dir' submodule update --init --recursive" || true
+          $SU -s ${pkgs.bash}/bin/bash ${vars.user} -c "br=\$($GIT -C '$src_dir' symbolic-ref --quiet --short HEAD 2>/dev/null || echo main); $GIT -C '$src_dir' pull --rebase --autostash origin \"\$br\" && $GIT -C '$src_dir' submodule update --init --recursive" || true
         fi
       fi
 
@@ -109,5 +109,8 @@ in
       sync_and_link "Hyprland-dots" "https://github.com/zaeemali272/Hyprland-dots.git" "$CONFIG_DIR/hypr"
     fi
     sync_and_link "zenith-shell" "https://github.com/zaeemali272/zenith-shell.git" "$CONFIG_DIR/quickshell"
+    if [ -d "$ZENITH_DIR/zenith-cli/.git" ]; then
+      sync_and_link "zenith-cli" "https://github.com/zaeemali272/zenith-cli.git" ""
+    fi
   '';
 }
