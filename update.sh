@@ -103,10 +103,20 @@ step "updating zenith-shell and hyprland-dots flake inputs"
 nix flake update zenith-shell hyprland-dots 2>/dev/null || true
 ok "flake inputs updated"
 
-# Pull sibling checkouts (zenith-shell, zenith-cli) in ~/zenith
+# Clone or pull sibling checkouts (zenith-shell, zenith-cli) in ~/zenith
+ZENITH_PARENT="$(cd .. && pwd)"
 for sibling in zenith-shell zenith-cli; do
-    sib_dir="../$sibling"
-    if [ -d "$sib_dir/.git" ]; then
+    sib_dir="$ZENITH_PARENT/$sibling"
+    sib_url="https://github.com/zaeemali272/$sibling.git"
+    if [ ! -d "$sib_dir/.git" ]; then
+        step "cloning $sibling into $sib_dir"
+        rm -rf "$sib_dir" 2>/dev/null || true
+        if git clone --recurse-submodules "$sib_url" "$sib_dir" >/dev/null 2>&1; then
+            ok "$sibling cloned"
+        else
+            warn "could not clone $sibling automatically"
+        fi
+    else
         sib_branch="$(git -C "$sib_dir" symbolic-ref --quiet --short HEAD 2>/dev/null || echo master)"
         step "updating $sibling ($sib_branch)"
         if git -C "$sib_dir" pull --rebase --autostash origin "$sib_branch" >/dev/null 2>&1; then
@@ -117,6 +127,20 @@ for sibling in zenith-shell zenith-cli; do
         fi
     fi
 done
+
+if [ -d "$ZENITH_PARENT/zenith-shell" ]; then
+    find "$ZENITH_PARENT/zenith-shell" -type f \( -name "*.sh" -o -name "*.py" \) -exec chmod +x {} + 2>/dev/null || true
+    mkdir -p "$HOME/.config"
+    if [ ! -L "$HOME/.config/quickshell" ] && [ -e "$HOME/.config/quickshell" ]; then
+        rm -rf "$HOME/.config/quickshell"
+    fi
+    ln -sfn "$ZENITH_PARENT/zenith-shell" "$HOME/.config/quickshell"
+fi
+
+if [ -x "$ZENITH_PARENT/zenith-cli/bin/zenith" ]; then
+    mkdir -p "$HOME/.local/bin"
+    ln -sfn "$ZENITH_PARENT/zenith-cli/bin/zenith" "$HOME/.local/bin/zenith"
+fi
 
 [ "$MODE" = "--rebuild" ] || [ "$BEHIND" != "0" ] || true
 if [ "$MODE" != "--rebuild" ]; then

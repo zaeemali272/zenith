@@ -109,8 +109,11 @@ in
       sync_and_link "Hyprland-dots" "https://github.com/zaeemali272/Hyprland-dots.git" "$CONFIG_DIR/hypr"
     fi
     sync_and_link "zenith-shell" "https://github.com/zaeemali272/zenith-shell.git" "$CONFIG_DIR/quickshell"
-    if [ -d "$ZENITH_DIR/zenith-cli/.git" ]; then
-      sync_and_link "zenith-cli" "https://github.com/zaeemali272/zenith-cli.git" ""
+    sync_and_link "zenith-cli" "https://github.com/zaeemali272/zenith-cli.git" ""
+    if [ -x "$ZENITH_DIR/zenith-cli/bin/zenith" ]; then
+      $DRY_RUN_CMD mkdir -p "$USER_HOME/.local/bin"
+      ln -sfn "$ZENITH_DIR/zenith-cli/bin/zenith" "$USER_HOME/.local/bin/zenith"
+      chown -h ${vars.user}:users "$USER_HOME/.local/bin/zenith" 2>/dev/null || true
     fi
   '';
 }
