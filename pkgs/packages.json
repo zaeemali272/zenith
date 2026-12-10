@@ -11,18 +11,18 @@
   },
   "extras": {
     "pacman": [
-      "python-pysocks"
+      "python-pysocks",
+      "element-desktop"
     ],
     "aur": [
-      "pear-desktop-bin",
-      "element-desktop"
+      "pear-desktop-bin"
     ]
   },
   "recommended": {
     "pacman": [],
     "aur": [
       "freedownloadmanager-bin",
-      "antigravity-bin",
+      "antigravity-ide",
       "zen-browser-bin",
       "thorium-browser-bin"
     ]
@@ -37,7 +37,6 @@
     ],
     "aur": [
       "bibata-cursor-theme",
-      "illogical-impulse-oneui4-icons-git",
       "orchis-theme-git",
       "reversal-icon-theme-git"
     ]
@@ -107,6 +106,8 @@
       "hyprland",
       "hyprlock",
       "hyprpicker",
+      "hyprpolkitagent",
+      "hyprsunset",
       "inotify-tools",
       "jq",
       "kitty",
@@ -114,8 +115,6 @@
       "libpulse",
       "mpv",
       "mpv-mpris",
-      "mpv-thumbfast-git",
-      "mpv-uosc-git",
       "nano",
       "networkmanager",
       "pavucontrol",
@@ -129,7 +128,6 @@
       "python",
       "python-numpy",
       "python-scipy",
-      "python-sounddevice",
       "qt6-5compat",
       "qt6-base",
       "qt6-declarative",
@@ -146,7 +144,7 @@
       "wget",
       "wireplumber",
       "wl-clipboard",
-      "wl-screenrec",
+      "wl-clip-persist",
       "xarchiver",
       "xdg-desktop-portal",
       "xdg-desktop-portal-hyprland",
@@ -156,6 +154,9 @@
       "zip"
     ],
     "aur": [
+      "mpv-thumbfast-git",
+      "mpv-uosc-git",
+      "python-sounddevice",
       "mpvpaper"
     ]
   }

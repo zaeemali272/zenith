@@ -37,6 +37,15 @@ setup_hyprland_dots() {
         mkdir -p "$HOME/.config"
         ln -sfn "$DOTS_DIR/dots/hypr" "$hypr_dir"
         find "$DOTS_DIR/dots/hypr" -type f \( -name "*.sh" -o -name "*.py" \) -exec chmod +x {} + 2>/dev/null || true
+
+        # monitors.conf is gitignored (per-machine), but hyprland.conf sources it
+        # unconditionally. Seed it from the example so a fresh install never
+        # starts with a missing-include error.
+        if [[ ! -f "$hypr_dir/monitors.conf" && -f "$hypr_dir/monitors.conf.example" ]]; then
+            cp "$hypr_dir/monitors.conf.example" "$hypr_dir/monitors.conf"
+            log "Created monitors.conf from example (edit it for your displays)."
+        fi
+
         log_success "Hyprland configs linked from dots/hypr."
         return 0
     fi
@@ -189,6 +198,7 @@ setup_user_groups() {
         log_success "Already in every required group."
     fi
     [[ ${#skipped[@]} -gt 0 ]] && log "Not present on this system: ${skipped[*]}"
+    return 0
 }
 
 # Function to optimize ZRAM (Perfection/Speed)
@@ -243,6 +253,21 @@ sanitize_dotfiles() {
         # Also handle fish variables specifically if they exist
         if [[ -f "$HOME/.config/fish/fish_variables" ]]; then
              sed -i "s|/home/zaeem|$HOME|g" "$HOME/.config/fish/fish_variables"
+        fi
+
+        # vars.nix also hardcodes the author's identity. The path replacement
+        # above only covers ~/.config, so update the repo copy too: otherwise
+        # `zenith doctor` warns and the CLI points at the wrong config dir.
+        local vars_file="$DOTS_DIR/vars.nix"
+        if [[ -f "$vars_file" ]]; then
+            local hn
+            hn="$(cat /etc/hostname 2>/dev/null | tr -d '[:space:]')"
+            [[ -z "$hn" ]] && hn="$HOSTNAME"
+            sed -i -E "s|^([[:space:]]*user[[:space:]]*=).*|\1 \"$USER\";|" "$vars_file"
+            sed -i -E "s|^([[:space:]]*fullName[[:space:]]*=).*|\1 \"$USER\";|" "$vars_file"
+            sed -i -E "s|^([[:space:]]*configDir[[:space:]]*=).*|\1 \"$DOTS_DIR\";|" "$vars_file"
+            sed -i -E "s|^([[:space:]]*hostname[[:space:]]*=).*|\1 \"$hn\";|" "$vars_file"
+            log "Updated vars.nix for user '$USER' (configDir=$DOTS_DIR)."
         fi
         log_success "Dotfiles sanitized for user '$USER'."
     fi
