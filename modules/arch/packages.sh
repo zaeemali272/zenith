@@ -23,6 +23,18 @@ get_list() {
 
 retry_pacman() {
     local packages=("$@")
+
+    # Fail fast for names that are not in the configured repos: retrying a
+    # missing package three times only wastes time and pollutes the log.
+    local missing=() p
+    for p in "${packages[@]}"; do
+        LC_ALL=C pacman -Si "$p" &>/dev/null || missing+=("$p")
+    done
+    if [[ ${#missing[@]} -gt 0 ]]; then
+        log_error "Not available in official repos: ${missing[*]}"
+        return 1
+    fi
+
     local max_attempts=3
     local attempt=1
     local delay=2
@@ -47,16 +59,25 @@ retry_pacman() {
 install_pkgs() {
     local pkgs=("$@")
     [[ ${#pkgs[@]} -eq 0 ]] && return
-    
-    # Strict Filter: Only keep packages that are NOT already installed
-    local to_install=()
+
+    # Split the requested names into three buckets: already installed, available
+    # in the official repos, and AUR-only. Sending AUR names to pacman just made
+    # the whole batch fail and then retried as AUR, which hid the real error.
+    local to_install=() aur_only=()
     for pkg in "${pkgs[@]}"; do
-        if ! pacman -Qi "$pkg" &>/dev/null; then
+        if pacman -Qi "$pkg" &>/dev/null; then
+            log "Package '$pkg' is already installed. Skipping."
+        elif LC_ALL=C pacman -Si "$pkg" &>/dev/null; then
             to_install+=("$pkg")
         else
-            log "Package '$pkg' is already installed. Skipping."
+            aur_only+=("$pkg")
         fi
     done
+
+    if [[ ${#aur_only[@]} -gt 0 ]]; then
+        log_warn "Not in official repos, installing from AUR: ${aur_only[*]}"
+        install_aur "${aur_only[@]}"
+    fi
 
     [[ ${#to_install[@]} -eq 0 ]] && return
 
@@ -64,12 +85,14 @@ install_pkgs() {
     local total=${#to_install[@]}
     local processed=0
     local i
-    
+
     for ((i=0; i<total; i+=batch_size)); do
         local batch=("${to_install[@]:i:batch_size}")
         if ! retry_pacman "${batch[@]}"; then
-            log_warn "Batch failed in pacman. Attempting AUR fallback for these packages..."
-            install_aur "${batch[@]}"
+            # A repo package that fails here is usually a transient mirror issue.
+            # Do NOT fall back to AUR: that retried repo packages through yay and
+            # produced misleading "Failed to install AUR package" errors.
+            log_error "Could not install from official repos: ${batch[*]}"
         fi
         processed=$((i + batch_size))
         if [ $processed -gt $total ]; then processed=$total; fi
@@ -121,10 +144,23 @@ install_aur() {
     for pkg in "${to_install[@]}"; do
         local attempt=1
         local success=false
+
+        # Fail fast for names that exist neither in the repos nor in the AUR.
+        # Retrying three times only wastes time and hides typos (this is what
+        # made removed packages like illogical-impulse-oneui4-icons-git noisy).
+        if ! /usr/bin/yay -Si "$pkg" &>/dev/null; then
+            log_error "Package '$pkg' was not found in any repo or in the AUR. Skipping."
+            current=$((current + 1))
+            show_progress $current $total "AUR Packages"
+            continue
+        fi
+
         while (( attempt <= max_aur_retries )); do
             log_step "Installing AUR: $pkg (Attempt $attempt/$max_aur_retries)"
-            # Use env to ensure yay is found and execute command
-            if env PATH="/usr/bin:/usr/local/bin:/bin:/sbin" /usr/bin/yay -S --needed --noconfirm "$pkg"; then
+            # Don't override PATH: yay needs the user's tools (git, makepkg,
+            # compilers) which may live outside the hardcoded list. --sudoloop
+            # keeps the sudo timestamp alive during long builds.
+            if /usr/bin/yay -S --needed --noconfirm --sudoloop "$pkg"; then
                 log_success "Installed AUR: $pkg"
                 success=true
                 break # Exit inner while loop if successful
