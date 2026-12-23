@@ -1,6 +1,6 @@
 # 🌌 Zenith: The Universal Desktop Experience (NixOS & Arch Linux)
 
-[![License: Unlicense](https://img.shields.io/badge/License-Unlicense-blue.svg?style=for-the-badge)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![Hyprland](https://img.shields.io/badge/Hyprland-Wayland-58E1FF.svg?style=for-the-badge&logo=wayland&logoColor=black)](https://hyprland.org)
 [![NixOS](https://img.shields.io/badge/NixOS-unstable-5277C3.svg?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-Ready-1793D1.svg?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org)
@@ -238,7 +238,7 @@ Quickshell logs are output to <code>/tmp/quickshell.log</code> and can be viewed
 
 ## 📜 License
 
-Released into the public domain under the [Unlicense](LICENSE).
+Released under the [MIT License](LICENSE).
 
 ---
 
