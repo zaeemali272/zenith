@@ -23,7 +23,17 @@ copy_to_clipboard() {
 
 SUCCESS=0
 
-if command -v hyprshot >/dev/null 2>&1; then
+if [ "$MODE" = "output" ] && command -v grim >/dev/null 2>&1; then
+    MON=""
+    if command -v hyprctl >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+        MON=$(hyprctl monitors -j 2>/dev/null | python3 -c 'import json,sys; ms=json.load(sys.stdin); print(next((m["name"] for m in ms if m.get("focused")), ms[0]["name"] if ms else ""))' 2>/dev/null || true)
+    fi
+    if [ -n "$MON" ]; then
+        grim -o "$MON" "$FULL_PATH" 2>/dev/null || true
+    else
+        grim "$FULL_PATH" 2>/dev/null || true
+    fi
+elif command -v hyprshot >/dev/null 2>&1; then
     hyprshot -m "$MODE" -o "$DIR" -f "$FILENAME" --silent 2>/dev/null || true
 elif command -v grim >/dev/null 2>&1; then
     if [ "$MODE" = "region" ] && command -v slurp >/dev/null 2>&1; then

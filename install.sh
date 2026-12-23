@@ -355,7 +355,9 @@ full_install() {
     fi
     run_step "set_fish_shell" "Setting fish as the shell" set_fish_shell
     run_step "setup_system_services" "Enabling system services" setup_system_services
-    bash scripts/power-profile-setup.sh || log_warn "Power profile setup failed."
+    if [[ -f scripts/power-profile-setup.sh ]]; then
+        bash scripts/power-profile-setup.sh || log_warn "Power profile setup failed."
+    fi
     run_step "setup_autologin" "Configuring autologin" setup_autologin
     run_step "apply_desktop_theme" "Applying the desktop theme" apply_desktop_theme
     run_step "optimize_bootloader" "Optimising the bootloader" optimize_bootloader

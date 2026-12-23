@@ -4,7 +4,7 @@
 # Links files from zenith/.config/ to ~/.config/
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DOTS_DIR="${DOTS_DIR:-$(cd "$SCRIPT_DIR/../.config" 2>/dev/null && pwd || echo "$HOME/zenith/zenith/.config")}"
+DOTS_DIR="${DOTS_DIR:-$(cd "$SCRIPT_DIR/../dots" 2>/dev/null && pwd || echo "$HOME/zenith/zenith/dots")}"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_DIR="$CONFIG_DIR/old_backups"
 

@@ -357,7 +357,7 @@ create_bind(vars.kbTextEditor, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/
 ------------------------------------------------------------------------
 
 create_bind(vars.kbScreenshot, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/screenshot.sh output"), locked)
-create_bind({ vars.kbScreenshotRegion, vars.kbScreenshotFreeze }, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/screenshot.sh region"), locked)
+create_bind({ vars.kbScreenshotRegion, vars.kbScreenshotFreeze }, hl.dsp.exec_cmd("quickshell ipc call zenith:menu toggle screenshot:region >/dev/null 2>&1 || ~/.config/hypr/hyprland/scripts/screenshot.sh region"), locked)
 create_bind(vars.kbScreenshotWindow, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/screenshot.sh window"))
 
 create_bind(vars.kbRecordRegion, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh"))
@@ -365,7 +365,7 @@ create_bind(vars.kbRecord, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/reco
 create_bind(vars.kbRecordMic, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh --fullscreen-all"))
 create_bind(vars.kbRecordSound, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh --fullscreen-sound"))
 
-create_bind(vars.kbOcr, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/ocr.sh"))
+create_bind(vars.kbOcr, hl.dsp.exec_cmd("quickshell ipc call zenith:menu toggle screenshot:ocr >/dev/null 2>&1 || ~/.config/hypr/hyprland/scripts/ocr.sh"))
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Cursor zoom, applied straight from Lua rather than through a script that
