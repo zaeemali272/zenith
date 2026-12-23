@@ -13,8 +13,8 @@
   services.tumbler.enable = true; 
   services.gvfs.enable = true;
 
-  # Clean any stale legacy ~/.gvfs FUSE mount before gvfs-daemon starts
-  # (prevents "Transport endpoint is not connected" errors in Thunar).
+  # Disable gvfsd-fuse so it never creates broken ~/.gvfs endpoints, and clean any stale mount.
+  environment.sessionVariables.GVFS_DISABLE_FUSE = "1";
   systemd.user.services.gvfs-daemon.serviceConfig.ExecStartPre = pkgs.writeShellScript "gvfs-clean-legacy" ''
     ${pkgs.fuse3}/bin/fusermount3 -uz "$HOME/.gvfs" 2>/dev/null || true
     ${pkgs.coreutils}/bin/rmdir "$HOME/.gvfs" 2>/dev/null || true
