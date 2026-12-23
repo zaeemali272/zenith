@@ -23,8 +23,6 @@
     automake
     libtool
 
-    gemini-cli
-
     # --- Common Native Libraries & Development Headers ---
     openssl
 

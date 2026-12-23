@@ -21,10 +21,30 @@
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      # Add any common libraries binaries might look for
+      # Common native + CEF/Electron/GUI runtime libraries
       stdenv.cc.cc.lib
       zlib
       glib
+      nss
+      nspr
+      alsa-lib
+      libglvnd
+      libdrm
+      mesa
+      expat
+      at-spi2-core
+      dbus.lib
+      cups.lib
+      libx11
+      libxcb
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxrandr
+      libxkbcommon
+      cairo
+      pango
     ];
   };
 }
