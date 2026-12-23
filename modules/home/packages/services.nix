@@ -5,14 +5,14 @@
     brightnessctl
     playerctl
     ffmpeg
-    gcr
+    gcr_4
     cliphist
     wl-clipboard
     hyprsunset
     awww
     libnotify
     libappindicator-gtk3
-    motrix-next
+    rayburst
     aria2
     matugen
   ]; 

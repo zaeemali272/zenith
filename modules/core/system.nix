@@ -1,4 +1,4 @@
-{ config, pkgs, vars, ... }:
+{ config, pkgs, lib, vars, ... }:
 
 {
   time.timeZone = vars.timeZone;
@@ -18,6 +18,15 @@
   # Disable speech-dispatcher (saves ~645 MiB mbrola-voices)
   services.speechd.enable = false;
 
+  # Don't block userspace waiting on udev settle (not needed without ZFS/LVM)
+  systemd.services."systemd-udev-settle".enable = false;
+
+  # Don't block greetd/graphical.target on Home Manager boot activation (~1.3s)
+  systemd.services."home-manager-${vars.user}" = {
+    before = lib.mkForce [ ];
+    unitConfig.DefaultDependencies = false;
+  };
+
   zramSwap = {
     enable = true;
     algorithm = "zstd";
@@ -25,7 +34,8 @@
   };
 
   boot.kernel.sysctl = {
-    "vm.swappiness" = 10;
+    "vm.swappiness" = 180;
+    "vm.page-cluster" = 0;
     "vm.vfs_cache_pressure" = 50;
     "vm.dirty_ratio" = 10;
     "vm.dirty_background_ratio" = 5;

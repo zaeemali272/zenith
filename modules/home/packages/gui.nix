@@ -13,6 +13,7 @@
     pavucontrol
     losslesscut
     proton-vpn
+    element-desktop
     (pkgs.symlinkJoin {
       name = "discord";
       paths = [ pkgs.discord ];

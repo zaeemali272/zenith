@@ -13,6 +13,7 @@
     ./network.nix
     ./nh.nix
     ./nixpkgs.nix
+    ./ollama.nix
     ./pipewire.nix
     ./program.nix
     ./security.nix

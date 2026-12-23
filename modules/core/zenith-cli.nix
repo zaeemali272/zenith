@@ -690,7 +690,13 @@ let
               sed -i '/^\[colors\]/{n;:a;/^\[/!{d;n;ba;}}' "$HOME/.config/fuzzel/fuzzel.ini" 2>/dev/null || true
             fi
 
-            # 3. Reload Thunar daemon cleanly so file manager drops stale styling
+            # 3. Reset Caelestia OSC terminal color overrides
+            rm -f "$HOME/.local/state/caelestia/sequences.txt" 2>/dev/null || true
+            for pts in /dev/pts/[0-9]*; do
+              [ -w "$pts" ] && printf '\033]104\007\033]110\007\033]111\007\033]112\007' > "$pts" 2>/dev/null || true
+            done
+
+            # 4. Reload Thunar daemon cleanly so file manager drops stale styling
             if command -v thunar >/dev/null 2>&1; then
               thunar -q 2>/dev/null || true
             fi
@@ -727,23 +733,23 @@ let
                   pkill -f '^quickshell( |$)' 2>/dev/null || true
                   reset_shell_themes
                   if command -v dconf >/dev/null 2>&1; then
-                    dconf write /org/gnome/desktop/interface/gtk-theme "'Orchis-Dark'" 2>/dev/null || true
+                    dconf write /org/gnome/desktop/interface/gtk-theme "'adw-gtk3-dark'" 2>/dev/null || true
                     dconf write /org/gnome/desktop/interface/icon-theme "'Reversal-dark'" 2>/dev/null || true
                     dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'" 2>/dev/null || true
                   fi
                   if command -v gsettings >/dev/null 2>&1; then
-                    gsettings set org.gnome.desktop.interface gtk-theme 'Orchis-Dark' 2>/dev/null || true
+                    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' 2>/dev/null || true
                     gsettings set org.gnome.desktop.interface icon-theme 'Reversal-dark' 2>/dev/null || true
                     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
                   fi
-                  sleep 1
+                  sleep 0.5
                   if [ -x "$HOME/.config/quickshell/launch.sh" ]; then
                     "$HOME/.config/quickshell/launch.sh" start
                   else
                     (setsid quickshell -d >/dev/null 2>&1 &)
                   fi
                   if [ -x "$HOME/.config/quickshell/scripts/zenith-theme.sh" ]; then
-                    "$HOME/.config/quickshell/scripts/zenith-theme.sh" --current >/dev/null 2>&1 || true
+                    (setsid "$HOME/.config/quickshell/scripts/zenith-theme.sh" --dynamic >/dev/null 2>&1 &)
                   fi
                   if command -v hyprctl >/dev/null 2>&1; then
                     hyprctl reload >/dev/null 2>&1 || true

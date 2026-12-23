@@ -10,13 +10,13 @@ let
     elif [ -d "$HOME/zenith/end-4-dots" ]; then
       SHELL_DIR="$HOME/zenith/end-4-dots"
     fi
-    exec ${inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/quickshell -p "$SHELL_DIR" "$@"
+    exec ${pkgs.quickshell}/bin/quickshell -p "$SHELL_DIR" "$@"
   '';
 in
 {
   programs.quickshell = {
     enable = true;
-    package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = pkgs.quickshell;
   };
 
   home.packages = with pkgs; [

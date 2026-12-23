@@ -15,12 +15,12 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
 
-    -- Start the shell & lock immediately so the desktop isn't exposed on login
+    -- Start the shell immediately on login
     start_once("(^|/)(\\.?)(quickshell|caelestia-shell)(-wra)?( |$)", "zenith shell start")
-    hl.exec_cmd([[for _ in $(seq 1 100); do if hyprctl globalshortcuts 2>/dev/null | grep -E -q '(zenith|caelestia|quickshell):lock'; then active="$(cat ~/.config/zenith/active-shell 2>/dev/null || echo zenith)"; if [ "$active" = "caelestia" ]; then hyprctl dispatch global caelestia:lock; elif [ "$active" = "end-4" ]; then hyprctl dispatch global quickshell:lock; else hyprctl dispatch global zenith:lock || quickshell ipc --any-display call zenith:lock lock; fi; break; fi; sleep 0.05; done]])
+    -- Optional: uncomment below to lock immediately on login instead of landing straight on desktop
+    -- hl.exec_cmd([[for _ in $(seq 1 150); do if hyprctl globalshortcuts 2>/dev/null | grep -E -q '(zenith|caelestia|quickshell):lock'; then active="$(cat ~/.config/zenith/active-shell 2>/dev/null || echo zenith)"; if [ "$active" = "caelestia" ]; then hyprctl dispatch global caelestia:lock; elif [ "$active" = "end-4" ]; then hyprctl dispatch global quickshell:lock; else hyprctl dispatch global zenith:lock || quickshell ipc --any-display call zenith:lock lock; fi; break; fi; sleep 0.02; done]])
 
     hl.exec_cmd("systemctl --user start hyprland-session.target")
-    hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
 
     -- Keyring and auth
     hl.exec_cmd("command -v gnome-keyring-daemon >/dev/null && gnome-keyring-daemon --start --components=secrets")
@@ -30,7 +30,7 @@ hl.on("hyprland.start", function()
     -- answers on the socket; starting a second one makes it abort with a Rust
     -- panic, which is what used to fill the shell log.
     hl.exec_cmd("awww query >/dev/null 2>&1 || awww-daemon")
-    hl.exec_cmd("sleep 0.5 && awww restore")
+    hl.exec_cmd("awww restore >/dev/null 2>&1 || (sleep 0.15 && awww restore)")
 
     -- Clipboard: keep the last selection alive after its source window
     -- closes, and record history for the shell's clipboard panel.

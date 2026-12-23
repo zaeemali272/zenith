@@ -24,7 +24,11 @@ copy_to_clipboard() {
 SUCCESS=0
 
 if command -v hyprshot >/dev/null 2>&1; then
-    hyprshot -m "$MODE" -o "$DIR" -f "$FILENAME" --silent 2>/dev/null || true
+    if [ "$MODE" = "output" ] || [ "$MODE" = "window" ]; then
+        hyprshot -m "$MODE" -m active -o "$DIR" -f "$FILENAME" --silent 2>/dev/null || true
+    else
+        hyprshot -m "$MODE" -o "$DIR" -f "$FILENAME" --silent 2>/dev/null || true
+    fi
 elif command -v grim >/dev/null 2>&1; then
     if [ "$MODE" = "region" ] && command -v slurp >/dev/null 2>&1; then
         region=$(slurp) || {

@@ -12,11 +12,14 @@
     ./git.nix
     ./gnome.nix
     ./gtk.nix
+    ./hermes.nix
     ./kitty.nix
     ./lazygit.nix
     ./theme.nix
+    ./omniroute.nix
     ./obsidian.nix
     ./packages/default.nix
+    ./pay-respect.nix
     ./quickshell.nix
     ./starship.nix
     ./zen.nix

@@ -25,7 +25,6 @@
 
     zenith-shell = {
       url = "github:zaeemali272/zenith-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     catfetch = {
@@ -37,6 +36,8 @@
       url = "path:./dots/hypr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    hermes-agent.url = "github:NousResearch/hermes-agent";
 
     caelestia-shell.url = "github:caelestia-dots/shell";
     caelestia-cli.url = "github:caelestia-dots/cli";

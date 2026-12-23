@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, vars, ... }:
 
 {
   virtualisation = {
@@ -13,6 +13,17 @@
     };
     spiceUSBRedirection.enable = true;
     docker.enable = false;
+    waydroid = {
+      enable = true;
+      # Linux 7.1-zen1 has nf_tables without legacy ip_tables; default waydroid invokes iptables-legacy.
+      # Use systemd-resolved's real upstream resolv.conf instead of 127.0.0.53 stub so container DNS works.
+      package = pkgs.waydroid-nftables.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          substituteInPlace "$out/lib/waydroid/data/scripts/waydroid-net.sh" \
+            --replace-fail "--dhcp-no-override" '--dhcp-no-override $([ -r /run/systemd/resolve/resolv.conf ] && echo "--resolv-file=/run/systemd/resolve/resolv.conf")'
+        '';
+      });
+    };
   };
 
   # Socket activation only: start on demand when virt-manager or virsh connects, not on boot
@@ -35,8 +46,24 @@
     ${pkgs.libvirt}/bin/virsh net-start default || true
   '';
 
-  # Allow guest VMs on the default bridge (virbr0) to communicate without firewall blocking DHCP/DNS
-  networking.firewall.trustedInterfaces = [ "virbr0" ];
+  # Allow guest VMs / Waydroid on their bridge interfaces to communicate without firewall blocking DHCP/DNS
+  networking.firewall.trustedInterfaces = [ "virbr0" "waydroid0" ];
+  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+
+  # Expose the host home directory inside Waydroid at /sdcard/Home with UID/GID mapped to Android media_rw (1023)
+  programs.fuse.userAllowOther = true;
+  systemd.services.waydroid-share-home = {
+    description = "Bind-mount host home directory into Waydroid /sdcard/Home";
+    after = [ "waydroid-container.service" ];
+    wantedBy = [ "waydroid-container.service" ];
+    unitConfig.ConditionPathIsDirectory = "/home/${vars.user}/.local/share/waydroid/data/media/0";
+    serviceConfig = {
+      Type = "simple";
+      ExecStartPre = "${pkgs.coreutils}/bin/install -d -o 1023 -g 1023 /home/${vars.user}/.local/share/waydroid/data/media/0/Home";
+      ExecStart = "${pkgs.bindfs}/bin/bindfs -f --map=${vars.user}/1023:@users/@1023 -o allow_other /home/${vars.user} /home/${vars.user}/.local/share/waydroid/data/media/0/Home";
+      ExecStop = "${pkgs.util-linux}/bin/umount -l /home/${vars.user}/.local/share/waydroid/data/media/0/Home";
+    };
+  };
 
   # Enable nested virtualization for both Intel and AMD CPUs
   boot.extraModprobeConfig = ''
@@ -54,5 +81,6 @@
     win-spice
     dnsmasq
     dmidecode
+    bindfs
   ];
 }

@@ -19,7 +19,7 @@ return {
 
     -- Touchpad & Mouse
     touchpadTapToClick         = true,
-    touchpadDisableTyping      = true,
+    touchpadDisableTyping      = false,
     touchpadScrollFactor       = 1.0,
     mouseScrollFactor          = 1.0,
     gestureFingers             = 3,

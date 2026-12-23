@@ -17,13 +17,14 @@ in
     initialPassword = "nixos";
   });
 
-  # Boot straight into Hyprland via greetd so Plymouth hands off directly with zero TTY flash
+  # Boot straight into Hyprland via greetd so Plymouth hands off directly with zero TTY flash.
+  # To require a password prompt on boot instead of auto-login, comment out `initial_session` below.
   services.greetd = {
     enable = true;
     settings = {
       terminal.vt = 1;
       default_session = {
-        command = "${pkgs.greetd}/bin/agreety --cmd ${zenithSession}";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd ${zenithSession}";
         user = "greeter";
       };
       initial_session = {

@@ -63,5 +63,9 @@ in
     "systemd.log_level=crit"
     "vt.global_cursor_default=0"
     "8250.nr_uarts=0"
+    "nmi_watchdog=0"
+    "audit=0"
+    "rd.udev.log_priority=3"
+    "systemd.gpt_auto_generator=0"
   ];
 }

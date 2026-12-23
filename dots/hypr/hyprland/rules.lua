@@ -268,7 +268,7 @@ create_tag(todo_app_tag, { workspace = "special:todo" })
 
 -- Opacity mappings (Your Custom App Rules)
 hl.window_rule({ match = { tag = "browser" }, opaque = true, no_blur = true, idle_inhibit = "fullscreen" })
-hl.window_rule({ match = { title = "^(Vesper Browser)$" }, opacity = "1.0 override", opaque = true, no_blur = true, idle_inhibit = "fullscreen" })
+hl.window_rule({ match = { class = "^(vesper)$" }, opacity = "1.0 override", opaque = true, no_blur = true, idle_inhibit = "fullscreen" })
 hl.window_rule({ match = { tag = "terminal" }, opacity = "0.85 override 0.8 override", no_blur = false })
 hl.window_rule({ match = { tag = "projects" }, opacity = "0.98 override 0.95 override", no_blur = true })
 hl.window_rule({ match = { tag = "im" }, opacity = "0.95 override 0.9 override" })
