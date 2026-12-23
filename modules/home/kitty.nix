@@ -7,6 +7,7 @@
     };
     settings = {
       # Styling & padding
+      remember_window_size = "no";
       window_padding_width = "12 14";
       placement_strategy = "center";
       hide_window_decorations = "yes";
