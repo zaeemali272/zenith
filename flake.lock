@@ -1231,11 +1231,11 @@
         "quickshell": "quickshell_4"
       },
       "locked": {
-        "lastModified": 1798041107,
-        "narHash": "sha256-4+eXowB7Att1NCjlx+CZM0qacsiIsSPOP4T9ZD5EjKc=",
+        "lastModified": 1798045325,
+        "narHash": "sha256-mG2Jzt0XEONM/Om1bV1QD8BRAIXQaHb9w23MfSf5HAE=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "5a27fe4ebeb3f5220d787aac7fc1fc8cfe457507",
+        "rev": "fd742ebd1a5103be7776e60ffad234a9c72e729c",
         "type": "github"
       },
       "original": {
