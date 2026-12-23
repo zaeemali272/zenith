@@ -203,11 +203,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796410288,
-        "narHash": "sha256-VIv/Zaz5aizY+ehgwHX20OdsxXx+wElMAH1SJ34onFA=",
+        "lastModified": 1798035190,
+        "narHash": "sha256-oxUl1KkJuAb4V6eqRDsJ/vbG6aPqMd0Y6tkgNJD+z8U=",
         "owner": "zaeemali272",
         "repo": "catfetch",
-        "rev": "7ff80b0609ebb7350f7f361557753dec3c80d00f",
+        "rev": "9b0e332b0514ae7b8e83719085551fdcfa36fb16",
         "type": "github"
       },
       "original": {
@@ -1231,11 +1231,11 @@
         "quickshell": "quickshell_4"
       },
       "locked": {
-        "lastModified": 1798020568,
-        "narHash": "sha256-o/vOnItLMVOktzdRC2A4tkgh7u/rMuq8U4rgsjmsjqo=",
+        "lastModified": 1798039973,
+        "narHash": "sha256-4fI5eLI3Iky2ME8h3HQaCaAeTo7w3svQ714TY3GYYVA=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "db66c96e8d3b792a13e299a9f5553f1f2aedc43f",
+        "rev": "1614f73218109ae886b34b26e8469ced780ceda1",
         "type": "github"
       },
       "original": {
