@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Zenith (system & dotfiles)
+    url: https://github.com/zaeemali272/zenith/issues
+    about: Installer, NixOS/Arch configuration, and dotfiles issues
+  - name: Zenith Shell
+    url: https://github.com/zaeemali272/zenith-shell/issues
+    about: Desktop shell UI issues
+  - name: Zenith CLI
+    url: https://github.com/zaeemali272/zenith-cli/issues
+    about: zenith command-line tool issues

@@ -1,6 +1,6 @@
 # 🌌 Zenith: The Universal Desktop Experience (NixOS & Arch Linux)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![License: Unlicense](https://img.shields.io/badge/License-Unlicense-blue.svg?style=for-the-badge)](LICENSE)
 [![Hyprland](https://img.shields.io/badge/Hyprland-Wayland-58E1FF.svg?style=for-the-badge&logo=wayland&logoColor=black)](https://hyprland.org)
 [![NixOS](https://img.shields.io/badge/NixOS-unstable-5277C3.svg?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-Ready-1793D1.svg?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org)
@@ -34,7 +34,7 @@ Zenith is organized into three modular repositories:
     <td colspan="1"><img src="assets/screenshots/control-center.png" alt="Control Center"></td>
     <td colspan="1"><img src="assets/screenshots/wallpaper.png" alt="Wallpaper Selector"></td>
     <td colspan="1" align="center"><img src="assets/screenshots/power-profile.png" alt="Power Profile"></td>
-    <td colspan="1" align="center"><img src="assets/screenshots/bluetooth.png" alt="Bluetooth Manager"></td>the 
+    <td colspan="1" align="center"><img src="assets/screenshots/bluetooth.png" alt="Bluetooth Manager"></td> 
   </tr>
 </table>
 
@@ -238,4 +238,10 @@ Quickshell logs are output to <code>/tmp/quickshell.log</code> and can be viewed
 
 ## 📜 License
 
-Licensed under the [MIT License](LICENSE).
+Released into the public domain under the [Unlicense](LICENSE).
+
+---
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and how to open a pull request, and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
