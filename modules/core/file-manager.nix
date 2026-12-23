@@ -11,7 +11,14 @@
 
   programs.xfconf.enable = true;
   services.tumbler.enable = true; 
-  services.gvfs.enable = true;    
+  services.gvfs.enable = true;
+
+  # Clean any stale legacy ~/.gvfs FUSE mount before gvfs-daemon starts
+  # (prevents "Transport endpoint is not connected" errors in Thunar).
+  systemd.user.services.gvfs-daemon.serviceConfig.ExecStartPre = pkgs.writeShellScript "gvfs-clean-legacy" ''
+    ${pkgs.fuse3}/bin/fusermount3 -uz "$HOME/.gvfs" 2>/dev/null || true
+    ${pkgs.coreutils}/bin/rmdir "$HOME/.gvfs" 2>/dev/null || true
+  '';
 
   # Declaratively configure Thunar settings via Xfconf XML backend
   environment.etc."xdg/xfce4/xfconf/xfce-perchannel-xml/thunar.xml".text = ''
