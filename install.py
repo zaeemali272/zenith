@@ -224,7 +224,7 @@ def main():
         missed = []
         for var, val in replacements.items():
             pattern = re.compile(rf'({var}\s*=\s*")[^"]*(";)')
-            content, n = pattern.subn(rf'\g<1>{val}\g<2>', content)
+            content, n = pattern.subn(lambda m, v=val: f"{m.group(1)}{v}{m.group(2)}", content)
             if n == 0:
                 missed.append(var)
 
@@ -235,12 +235,18 @@ def main():
         # script printed a tick anyway. Anyone who ran the installer was left on the
         # fallback password while being told their own had been set.
         if re.search(r'hashedPassword\s*=\s*"', content):
-            content = re.sub(r'(hashedPassword\s*=\s*")[^"]*(";)',
-                             r'\g<1>' + password_hash + r'\g<2>', content)
+            content = re.sub(
+                r'(hashedPassword\s*=\s*")[^"]*(";)',
+                lambda m: f"{m.group(1)}{password_hash}{m.group(2)}",
+                content,
+            )
         else:
-            content = re.sub(r'\{',
-                             '{\n  hashedPassword = "' + password_hash + '";',
-                             content, count=1)
+            content = re.sub(
+                r'\{',
+                lambda m: '{\n  hashedPassword = "' + password_hash + '";',
+                content,
+                count=1,
+            )
 
         if missed:
             print("WARNING: could not set in vars.nix: " + ", ".join(missed))
@@ -281,7 +287,8 @@ def main():
     zenith_cli_link = os.path.join(local_bin, "zenith")
 
     # Hyprland dots live inside zenith repo under dots/hypr
-    zenith_dots_hypr = os.path.join(user_zenith_dir, "zenith", "dots", "hypr")
+    repo_dots_hypr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dots", "hypr")
+    zenith_dots_hypr = repo_dots_hypr if os.path.isdir(repo_dots_hypr) else os.path.join(user_zenith_dir, "zenith", "dots", "hypr")
     if os.path.isdir(zenith_dots_hypr):
         if not os.path.exists(hypr_link) and not os.path.islink(hypr_link):
             os.symlink(zenith_dots_hypr, hypr_link)

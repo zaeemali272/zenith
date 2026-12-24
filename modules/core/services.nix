@@ -8,6 +8,19 @@
     enable = true;
     package = pkgs.ananicy-cpp;
     rulesProvider = pkgs.ananicy-rules-cachyos;
+    # greetd is tagged "Launcher" (nice 16, ioclass idle) by ananicy-rules-cachyos,
+    # and on NixOS wrapped binaries (.Hyprland-wrapped, .quickshell-wrapped) inherit
+    # that lowest priority instead of getting reset back to normal/desktop priority.
+    extraRules = [
+      { name = "greetd"; type = "IN_DIFF"; }
+      { name = "start-hyprland"; type = "IN_DIFF"; }
+      { name = "Hyprland"; nice = -5; ioclass = "best-effort"; sched = "normal"; }
+      { name = ".Hyprland-wrapped"; nice = -5; ioclass = "best-effort"; sched = "normal"; }
+      { name = ".Hyprland-wrapp"; nice = -5; ioclass = "best-effort"; sched = "normal"; }
+      { name = "quickshell"; nice = 0; ioclass = "best-effort"; sched = "normal"; }
+      { name = ".quickshell-wrapped"; nice = 0; ioclass = "best-effort"; sched = "normal"; }
+      { name = ".quickshell-wra"; nice = 0; ioclass = "best-effort"; sched = "normal"; }
+    ];
   };
   services.dbus.enable = true;
   services.fstrim.enable = true;
