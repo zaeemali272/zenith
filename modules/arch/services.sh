@@ -24,10 +24,11 @@ setup_system_services() {
     log_info "Enabling NetworkManager..."
     sudo systemctl enable --now NetworkManager.service 2>/dev/null || true
 
-    # Bluetooth Autofix
-    if [[ -f "$DOTS_DIR/systemd/system/bluetooth-autofix.service" ]]; then
-        sudo cp "$DOTS_DIR/systemd/system/bluetooth-autofix.service" /etc/systemd/system/
-        sudo systemctl daemon-reload && sudo systemctl enable --now bluetooth-autofix.service || log_warn "Failed to enable bluetooth-autofix."
+    # Bluetooth: enable the base service. The old bluetooth-autofix unit was
+    # referenced here but never shipped in the repo, so that block was a no-op.
+    if pacman -Qq bluez &>/dev/null || pacman -Qq bluez-utils &>/dev/null; then
+        sudo systemctl enable --now bluetooth.service 2>/dev/null \
+            || log_warn "Could not start bluetooth.service (no adapter present?)."
     fi
     log_success "System services configured."
 }

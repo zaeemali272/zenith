@@ -1,0 +1,11 @@
+# Zenith -- monitor configuration (example)
+#
+# hyprland.conf does `source = ~/.config/hypr/monitors.conf`, but that file is
+# gitignored so it is per-machine. The installer copies this example to
+# monitors.conf on first install if it does not exist yet.
+#
+# Format: monitor = <name>, <resolution>, <position>, <scale>
+# Example: monitor = DP-1, 2560x1440@165, 0x0, 1
+#
+# Wildcard rule: applies to every detected monitor.
+monitor = , preferred, auto, 1

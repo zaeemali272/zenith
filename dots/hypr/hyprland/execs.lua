@@ -31,6 +31,10 @@ hl.on("hyprland.start", function()
     -- panic, which is what used to fill the shell log.
     hl.exec_cmd("awww query >/dev/null 2>&1 || awww-daemon")
     hl.exec_cmd("awww restore >/dev/null 2>&1 || (sleep 0.15 && awww restore)")
+    -- If nothing was restored and the screen is still plain black, fall back
+    -- to the path recorded by the shell, then to the first image in
+    -- ~/Pictures/Wallpapers, so a fresh login never stays black.
+    hl.exec_cmd([[sleep 0.5; if awww query 2>/dev/null | grep -q 'currently displaying: color:'; then w="$(cat "$HOME/.config/current_wallpaper.txt" 2>/dev/null)"; if [ -z "$w" ] || [ ! -f "$w" ]; then w="$(find "$HOME/Pictures/Wallpapers" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | head -n1)"; fi; if [ -n "$w" ] && [ -f "$w" ]; then awww img --resize=crop "$w" >/dev/null 2>&1 && printf '%s\n' "$w" > "$HOME/.config/current_wallpaper.txt"; fi; fi]])
 
     -- Clipboard: keep the last selection alive after its source window
     -- closes, and record history for the shell's clipboard panel.
