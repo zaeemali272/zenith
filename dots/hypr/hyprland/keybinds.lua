@@ -59,6 +59,7 @@ local shell_actions = {
         battery       = hl.dsp.global("zenith:battery"),
         volume        = hl.dsp.global("zenith:volume"),
         display       = hl.dsp.global("zenith:display"),
+        screenshot    = hl.dsp.global("zenith:screenshot"),
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
@@ -91,6 +92,7 @@ local shell_actions = {
         battery       = hl.dsp.global("caelestia:sidebar"),
         volume        = hl.dsp.global("caelestia:sidebar"),
         display       = hl.dsp.global("caelestia:nexus"),
+        screenshot    = hl.dsp.global("zenith:screenshot"),
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
@@ -123,6 +125,7 @@ local shell_actions = {
         battery       = hl.dsp.global("quickshell:sidebarRightToggle"),
         volume        = hl.dsp.global("quickshell:sidebarRightToggle"),
         display       = hl.dsp.global("quickshell:sidebarLeftToggle"),
+        screenshot    = hl.dsp.global("zenith:screenshot"),
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
@@ -397,8 +400,8 @@ create_bind(vars.kbTextEditor, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/
 ------------------------------------------------------------------------
 
 create_bind(vars.kbScreenshot, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/screenshot.sh output"), locked)
-create_bind({ vars.kbScreenshotRegion, vars.kbScreenshotFreeze }, hl.dsp.exec_cmd("quickshell ipc call zenith:menu toggle screenshot:region >/dev/null 2>&1 || ~/.config/hypr/hyprland/scripts/screenshot.sh region"), locked)
-create_bind(vars.kbScreenshotWindow, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/screenshot.sh window"))
+create_bind({ vars.kbScreenshotRegion, vars.kbScreenshotFreeze }, zenith("screenshot"), locked)
+create_bind({ vars.kbScreenshotWindow, "ALT + Sys_Req" }, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/screenshot.sh output"), locked)
 
 create_bind(vars.kbRecordRegion, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh"))
 create_bind(vars.kbRecord, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh --fullscreen"))
