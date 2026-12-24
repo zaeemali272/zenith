@@ -45,6 +45,8 @@
       url = "github:pctrade/end4-pC";
       flake = false;
     };
+
+    nectarlink.url = "github:thtbee/nectarlink";
   };
 
   outputs = { self, nixpkgs, home-manager, zen-browser, antigravity-nix, ... }@inputs:
