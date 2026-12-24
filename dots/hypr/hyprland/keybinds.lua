@@ -66,7 +66,6 @@ local shell_actions = {
         focus         = hl.dsp.global("zenith:focus"),
         loupe         = hl.dsp.global("zenith:loupe"),
         standby       = hl.dsp.global("zenith:standby"),
-        constellation = hl.dsp.global("zenith:constellation"),
         orbit         = hl.dsp.global("zenith:orbit"),
         jarvis        = hl.dsp.global("zenith:jarvis"),
         radar         = hl.dsp.global("zenith:radar"),
@@ -99,7 +98,6 @@ local shell_actions = {
         focus         = hl.dsp.global("zenith:focus"),
         loupe         = hl.dsp.global("zenith:loupe"),
         standby       = hl.dsp.global("zenith:standby"),
-        constellation = hl.dsp.global("zenith:constellation"),
         orbit         = hl.dsp.global("zenith:orbit"),
         jarvis        = hl.dsp.global("zenith:jarvis"),
         radar         = hl.dsp.global("zenith:radar"),
@@ -132,7 +130,6 @@ local shell_actions = {
         focus         = hl.dsp.global("zenith:focus"),
         loupe         = hl.dsp.global("zenith:loupe"),
         standby       = hl.dsp.global("zenith:standby"),
-        constellation = hl.dsp.global("zenith:constellation"),
         orbit         = hl.dsp.global("zenith:orbit"),
         jarvis        = hl.dsp.global("zenith:jarvis"),
         radar         = hl.dsp.global("zenith:radar"),
@@ -264,7 +261,6 @@ create_bind("ALT + W", zenith("studio"))
 create_bind("ALT + F", zenith("focus"))
 create_bind("ALT + M", zenith("loupe"))
 create_bind("ALT + B", zenith("standby"))
-create_bind("ALT + P", zenith("constellation"))
 create_bind("ALT + Tab", zenith("orbit"))
 create_bind("ALT + J", zenith("jarvis"))
 create_bind("ALT + N", zenith("radar"))
