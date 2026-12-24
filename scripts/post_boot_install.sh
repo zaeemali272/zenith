@@ -6,9 +6,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export DOTS_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Load Modules
-for f in "$DOTS_DIR/modules/"*.sh; do 
+for f in "$DOTS_DIR/modules/arch/"*.sh; do 
     # shellcheck source=/dev/null
-    source "$f"
+    [ -f "$f" ] && source "$f"
 done
 
 # --- Sudo Keep-Alive ---
