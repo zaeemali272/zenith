@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  environment.systemPackages = [ pkgs.libcamera ];
+
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;

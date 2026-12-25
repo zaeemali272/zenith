@@ -47,10 +47,12 @@ brightness)
         fi
     done
 
-    # Target display backlight class explicitly if available, otherwise default device
+    # Target display backlight class explicitly; bail cleanly on desktops with no backlight
     DEV_FLAG=""
     if brightnessctl -c backlight info >/dev/null 2>&1; then
         DEV_FLAG="-c backlight"
+    elif [ -z "$SYSFS_BACKLIGHT" ]; then
+        exit 0
     fi
 
     CUR_RAW=$(brightnessctl $DEV_FLAG get 2>/dev/null || echo 0)

@@ -60,6 +60,7 @@ local shell_actions = {
         volume        = hl.dsp.global("zenith:volume"),
         display       = hl.dsp.global("zenith:display"),
         screenshot    = hl.dsp.global("zenith:screenshot"),
+        ocr           = hl.dsp.global("zenith:ocr"),
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
@@ -93,6 +94,7 @@ local shell_actions = {
         volume        = hl.dsp.global("caelestia:sidebar"),
         display       = hl.dsp.global("caelestia:nexus"),
         screenshot    = hl.dsp.global("zenith:screenshot"),
+        ocr           = hl.dsp.global("zenith:ocr"),
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
@@ -126,6 +128,7 @@ local shell_actions = {
         volume        = hl.dsp.global("quickshell:sidebarRightToggle"),
         display       = hl.dsp.global("quickshell:sidebarLeftToggle"),
         screenshot    = hl.dsp.global("zenith:screenshot"),
+        ocr           = hl.dsp.global("zenith:ocr"),
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
@@ -258,16 +261,16 @@ create_bind(vars.kbEmoji, zenith("emoji"))
 create_bind(vars.kbSession, zenith("power"))
 create_bind(vars.kbShellSettings, zenith("settings"))
 create_bind(vars.kbCheatsheet, zenith("cheatsheet"))
-create_bind("ALT + Space", zenith("radial"))
-create_bind("ALT + D", zenith("dropzone"))
-create_bind("ALT + W", zenith("studio"))
-create_bind("ALT + F", zenith("focus"))
-create_bind("ALT + M", zenith("loupe"))
-create_bind("ALT + B", zenith("standby"))
-create_bind("ALT + Tab", zenith("orbit"))
-create_bind("ALT + J", zenith("jarvis"))
-create_bind("ALT + N", zenith("radar"))
-create_bind("ALT + X", zenith("boss"))
+create_bind("CTRL + ALT + Space", zenith("radial"))
+create_bind("CTRL + ALT + D", zenith("dropzone"))
+create_bind("CTRL + ALT + W", zenith("studio"))
+create_bind("CTRL + ALT + F", zenith("focus"))
+create_bind("CTRL + ALT + M", zenith("loupe"))
+create_bind("CTRL + ALT + B", zenith("standby"))
+create_bind("CTRL + ALT + Tab", zenith("orbit"))
+create_bind("CTRL + ALT + J", zenith("jarvis"))
+create_bind("CTRL + ALT + N", zenith("radar"))
+create_bind("CTRL + ALT + X", zenith("boss"))
 create_bind(vars.kbDisplay, zenith("display"), locked)
 create_bind("XF86PowerOff", zenith("power"), locked)
 create_bind("SUPER + XF86PowerOff", hl.dsp.exec_cmd("systemctl poweroff"), locked)
@@ -408,7 +411,7 @@ create_bind(vars.kbRecord, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/reco
 create_bind(vars.kbRecordMic, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh --fullscreen-all"))
 create_bind(vars.kbRecordSound, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/record.sh --fullscreen-sound"))
 
-create_bind(vars.kbOcr, hl.dsp.exec_cmd("quickshell ipc call zenith:menu toggle screenshot:ocr >/dev/null 2>&1 || ~/.config/hypr/hyprland/scripts/ocr.sh"))
+create_bind(vars.kbOcr, zenith("ocr"))
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Cursor zoom, applied straight from Lua rather than through a script that

@@ -167,7 +167,7 @@ return {
     kbWallpaper                = "CTRL + SUPER + T",
     kbVolumePanel              = "CTRL + SUPER + S",
     kbCloseMenus               = "CTRL + SUPER + C",
-    kbShellSettings            = "CTRL + SUPER + I",
+    kbShellSettings            = { "SUPER + I", "CTRL + SUPER + I" },
     kbDisplay                  = { "SUPER + P", "XF86Display", "code:246" },
     kbClipboard                = "SUPER + V",
     kbEmoji                    = "SUPER + Period",

@@ -46,9 +46,9 @@
       USER="${vars.user}"
       USER_HOME="/home/$USER"
       CONFIG_DIR="$USER_HOME/.config"
-      REPO_ROOT="$(dirname "${vars.configDir or "/home/${vars.user}/zenith/zenith-nixos"}")"
+      REPO_ROOT="$(dirname "${vars.configDir or "/home/${vars.user}/zenith/zenith"}")"
       ZENITH_DIR="$USER_HOME/zenith"
-      if [ -d "$REPO_ROOT/Hyprland-dots" ]; then
+      if [ -d "$REPO_ROOT/zenith-shell" ] || [ -d "$REPO_ROOT/dots/hypr" ]; then
         ZENITH_DIR="$REPO_ROOT"
       fi
       CHMOD="${pkgs.coreutils}/bin/chmod"
