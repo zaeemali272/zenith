@@ -30,7 +30,10 @@ git config merge.ours.driver true
 # Where updates come from: an explicit upstream if you forked, otherwise origin.
 REMOTE="origin"
 git remote get-url upstream >/dev/null 2>&1 && REMOTE="upstream"
-BRANCH="$(git symbolic-ref --quiet --short HEAD || echo main)"
+# Updates always track main. Following the checked-out branch broke updates
+# for checkouts sitting on a branch that no longer exists on the remote
+# (fetch failed with "couldn't find remote ref"), so the branch is fixed.
+BRANCH="main"
 step "updating from $REMOTE/$BRANCH"
 
 git fetch --quiet "$REMOTE" "$BRANCH" || die "could not reach $REMOTE"
@@ -51,7 +54,8 @@ if [ "$MODE" = "--check" ]; then
     for sibling in zenith-shell zenith-cli; do
         sib_dir="../$sibling"
         if [ -d "$sib_dir/.git" ]; then
-            sib_branch="$(git -C "$sib_dir" symbolic-ref --quiet --short HEAD 2>/dev/null || echo main)"
+            # Sibling checkouts track main too (see BRANCH above).
+            sib_branch="main"
             if git -C "$sib_dir" fetch --quiet origin "$sib_branch" 2>/dev/null; then
                 sib_behind="$(git -C "$sib_dir" rev-list --count "HEAD..origin/$sib_branch" 2>/dev/null || echo 0)"
                 if [ "$sib_behind" = "0" ]; then
@@ -117,7 +121,8 @@ for sibling in zenith-shell zenith-cli; do
             warn "could not clone $sibling automatically"
         fi
     else
-        sib_branch="$(git -C "$sib_dir" symbolic-ref --quiet --short HEAD 2>/dev/null || echo main)"
+        # Sibling checkouts track main too (see BRANCH above).
+        sib_branch="main"
         step "updating $sibling ($sib_branch)"
         if git -C "$sib_dir" pull --rebase --autostash origin "$sib_branch" >/dev/null 2>&1; then
             git -C "$sib_dir" submodule update --init --recursive >/dev/null 2>&1 || true
