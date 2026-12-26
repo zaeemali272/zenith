@@ -71,7 +71,7 @@ hl.window_rule({ match = { class = "^()$" }, float = true })
 -- Picture in picture
 hl.window_rule({
     match             = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
-    move              = "(monitor_w*0.688) (monitor_h*0.688)",
+    move              = "(monitor_w*0.685) (monitor_h*0.675)",
     size              = "(monitor_w*0.30) (monitor_h*0.30)",
     pin               = true,
     float             = true,

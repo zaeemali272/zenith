@@ -30,6 +30,7 @@
       alsa-lib
       libglvnd
       libdrm
+      libgbm
       mesa
       expat
       at-spi2-core
