@@ -1,30 +1,27 @@
-{ pkgs, inputs, vars, config, ... }:
+{ pkgs, inputs, vars, config, lib, ... }:
 
+let
+  aiEnabled = vars.features.ai or true;
+in
 {
   imports = [
     inputs.zenith-shell.homeManagerModules.default
     inputs.hyprland-dots.homeManagerModules.default
-    ./bat.nix
+    ./apps.nix
     ./btop.nix
-    ./direnv.nix
     ./fish.nix
-    ./gaming.nix
     ./git.nix
-    ./gnome.nix
-    ./gtk.nix
-    ./hermes.nix
     ./kitty.nix
-    ./lazygit.nix
     ./theme.nix
-    ./omniroute.nix
-    ./obsidian.nix
     ./packages/default.nix
     ./pay-respect.nix
     ./quickshell.nix
     ./starship.nix
     ./zen.nix
-    ./antigravity.nix
+  ] ++ lib.optionals aiEnabled [
+    ./hermes.nix
     ./omniroute.nix
+    ./antigravity.nix
   ];
 
   home.username = vars.user;
@@ -42,5 +39,3 @@
     }
   '';
 }
-
-

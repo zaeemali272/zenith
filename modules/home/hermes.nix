@@ -1,15 +1,15 @@
-{ inputs, ... }:
+{ inputs, vars, ... }:
 
 {
   imports = [ inputs.hermes-agent.homeManagerModules.default ];
 
-  services.omniroute.enable = true;
+  services.omniroute.enable = false;
   programs.hermes-agent.enable = true;
 
   services.hermes-agent = {
     enable = true;
     gateway.enable = true;
-    environmentFiles = [ "/home/zaeem/.hermes-secrets.env" ];
+    environmentFiles = [ "/home/${vars.user}/.hermes-secrets.env" ];
     settings = {
       model = {
         provider = "custom";

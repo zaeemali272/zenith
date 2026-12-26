@@ -1,8 +1,8 @@
-{ ... }:
+{ config, lib, ... }:
 
-{
+lib.mkIf config.zenith.ai.enable {
   services.ollama = {
-    enable = true;
+    enable = false;
     host = "127.0.0.1";
     port = 11434;
     loadModels = [

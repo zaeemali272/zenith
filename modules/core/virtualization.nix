@@ -1,6 +1,6 @@
-{ pkgs, lib, vars, ... }:
+{ pkgs, lib, vars, config, ... }:
 
-{
+lib.mkIf config.zenith.virtualization.enable {
   virtualisation = {
     libvirtd = {
       enable = true;

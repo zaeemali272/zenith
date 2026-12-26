@@ -21,10 +21,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    antigravity-nix.url = "github:jacopone/antigravity-nix";
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     zenith-shell = {
       url = "github:zaeemali272/zenith-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     catfetch = {
@@ -37,10 +41,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hermes-agent.url = "github:NousResearch/hermes-agent";
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    caelestia-shell.url = "github:caelestia-dots/shell";
-    caelestia-cli.url = "github:caelestia-dots/cli";
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    caelestia-cli = {
+      url = "github:caelestia-dots/cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     end-4-dots = {
       url = "github:pctrade/end4-pC";

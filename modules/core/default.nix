@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./options.nix
     ./battery-care.nix
     ./bluetooth.nix
     ./bootloader.nix

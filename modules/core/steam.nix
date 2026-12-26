@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ pkgs, config, lib, ... }:
 
-{
+lib.mkIf config.zenith.gaming.enable {
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = false;
