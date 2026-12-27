@@ -1,11 +1,14 @@
 { pkgs, ... }: {
+  programs.mpv = {
+    enable = true;
+    scripts = [ pkgs.mpvScripts.uosc ];
+  };
+
   home.packages = with pkgs; [
     brave-origin
     eog
     zed-editor
     file-roller
-    mpv
-    mpvScripts.uosc
     mpvpaper
     hicolor-icon-theme
     qpwgraph
