@@ -28,9 +28,12 @@ if command -v awww >/dev/null 2>&1; then
     fi
 fi
 
-# Restart desktop portal services cleanly if systemctl exists (preserving audio & Bluetooth connections)
+# Ensure desktop portal services are running without restarting active portals
+# (restarting xdg-desktop-portal-hyprland kills active PipeWire screen-share streams)
 if command -v systemctl >/dev/null 2>&1; then
-    systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal 2>/dev/null || true
+    if ! systemctl --user is-active --quiet xdg-desktop-portal-hyprland || ! systemctl --user is-active --quiet xdg-desktop-portal; then
+        systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal 2>/dev/null || true
+    fi
 fi
 
 # Reload Hyprland configuration and state

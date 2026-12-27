@@ -338,7 +338,7 @@ hl.layer_rule({ match = { namespace = "(notifications|osd)" }, ignore_alpha = 0.
 hl.layer_rule({ match = { namespace = "gtk4-layer-shell" }, animation = "noanim" })
 
 -- Zenith Shell surfaces (0-latency: custom fluid physics handled inside Quickshell)
-hl.layer_rule({ match = { namespace = "(controlcenter|quicksettings|zenith-menu|zenith-cheatsheet|zenith-dynamic-island-overlay)" }, no_anim = true, blur = true, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "(controlcenter|quicksettings|zenith-menu|zenith-settings|zenith-timer-pill|zenith-dropzone-shelf|zenith-jarvis-orb|zenith-radial-menu|zenith-screen-time|zenith-sysmon|zenith-cheatsheet|zenith-dynamic-island-overlay)" }, no_anim = true, blur = true, ignore_alpha = 0.05 })
 hl.layer_rule({ match = { namespace = "dismiss_overlay" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "(zenith|quickshell|caelestia|ii)-(border-exclusion|area-picker)" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "(zenith|quickshell|caelestia|ii)-(drawers|background)" }, animation = "fade" })

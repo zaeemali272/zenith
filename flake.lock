@@ -186,7 +186,9 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "quickshell": "quickshell_2"
+        "quickshell": [
+          "quickshell"
+        ]
       },
       "locked": {
         "lastModified": 1797947462,
@@ -949,45 +951,24 @@
     "quickshell_2": {
       "inputs": {
         "nixpkgs": [
-          "caelestia-shell",
           "nixpkgs"
         ]
       },
       "locked": {
         "lastModified": 1792651682,
         "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
-        "ref": "refs/heads/master",
+        "owner": "outfoxxed",
+        "repo": "quickshell",
         "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
-        "revCount": 879,
-        "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "owner": "outfoxxed",
+        "repo": "quickshell",
+        "type": "github"
       }
     },
     "quickshell_3": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792651682,
-        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
-        "owner": "outfoxxed",
-        "repo": "quickshell",
-        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
-        "type": "github"
-      },
-      "original": {
-        "owner": "outfoxxed",
-        "repo": "quickshell",
-        "type": "github"
-      }
-    },
-    "quickshell_4": {
       "inputs": {
         "nixpkgs": [
           "zenith-shell",
@@ -1020,7 +1001,7 @@
         "hyprland": "hyprland",
         "hyprland-dots": "hyprland-dots",
         "nixpkgs": "nixpkgs_2",
-        "quickshell": "quickshell_3",
+        "quickshell": "quickshell_2",
         "zen-browser": "zen-browser",
         "zenith-shell": "zenith-shell"
       }
@@ -1158,14 +1139,14 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "quickshell": "quickshell_4"
+        "quickshell": "quickshell_3"
       },
       "locked": {
-        "lastModified": 1798319502,
-        "narHash": "sha256-PdVxFLXHYoaqPu6WK2ti93ll9QnCtNbr87/WMSnl4rU=",
+        "lastModified": 1798365228,
+        "narHash": "sha256-B2xmaSC5GNVIGZBsTuskcGm/NBn4qJwQa2I4A5uw9uY=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "a5f8a5bd4b450c6390d94a2bf8f6bfa0a1c2a534",
+        "rev": "138fe227a7da285a9f53d206d9dcaa1755691bda",
         "type": "github"
       },
       "original": {

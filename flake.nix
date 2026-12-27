@@ -49,6 +49,7 @@
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.quickshell.follows = "quickshell";
     };
     caelestia-cli = {
       url = "github:caelestia-dots/cli";

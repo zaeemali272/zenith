@@ -64,14 +64,8 @@ local shell_actions = {
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
-        studio        = hl.dsp.global("zenith:studio"),
         focus         = hl.dsp.global("zenith:focus"),
-        loupe         = hl.dsp.global("zenith:loupe"),
-        standby       = hl.dsp.global("zenith:standby"),
-        orbit         = hl.dsp.global("zenith:orbit"),
         jarvis        = hl.dsp.global("zenith:jarvis"),
-        radar         = hl.dsp.global("zenith:radar"),
-        boss          = hl.dsp.global("zenith:boss"),
     },
     caelestia = {
         launcher      = hl.dsp.global("caelestia:launcher"),
@@ -98,14 +92,8 @@ local shell_actions = {
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
-        studio        = hl.dsp.global("zenith:studio"),
         focus         = hl.dsp.global("zenith:focus"),
-        loupe         = hl.dsp.global("zenith:loupe"),
-        standby       = hl.dsp.global("zenith:standby"),
-        orbit         = hl.dsp.global("zenith:orbit"),
         jarvis        = hl.dsp.global("zenith:jarvis"),
-        radar         = hl.dsp.global("zenith:radar"),
-        boss          = hl.dsp.global("zenith:boss"),
     },
     ["end-4"] = {
         launcher      = hl.dsp.global("quickshell:searchToggle"),
@@ -132,14 +120,8 @@ local shell_actions = {
         cheatsheet    = hl.dsp.global("zenith:cheatsheet"),
         radial        = hl.dsp.global("zenith:radial"),
         dropzone      = hl.dsp.global("zenith:dropzone"),
-        studio        = hl.dsp.global("zenith:studio"),
         focus         = hl.dsp.global("zenith:focus"),
-        loupe         = hl.dsp.global("zenith:loupe"),
-        standby       = hl.dsp.global("zenith:standby"),
-        orbit         = hl.dsp.global("zenith:orbit"),
         jarvis        = hl.dsp.global("zenith:jarvis"),
-        radar         = hl.dsp.global("zenith:radar"),
-        boss          = hl.dsp.global("zenith:boss"),
     }
 }
 
@@ -263,14 +245,8 @@ create_bind(vars.kbShellSettings, zenith("settings"))
 create_bind(vars.kbCheatsheet, zenith("cheatsheet"))
 create_bind("CTRL + ALT + Space", zenith("radial"))
 create_bind("CTRL + ALT + D", zenith("dropzone"))
-create_bind("CTRL + ALT + W", zenith("studio"))
 create_bind("CTRL + ALT + F", zenith("focus"))
-create_bind("CTRL + ALT + M", zenith("loupe"))
-create_bind("CTRL + ALT + B", zenith("standby"))
-create_bind("CTRL + ALT + Tab", zenith("orbit"))
 create_bind("CTRL + ALT + J", zenith("jarvis"))
-create_bind("CTRL + ALT + N", zenith("radar"))
-create_bind("CTRL + ALT + X", zenith("boss"))
 create_bind(vars.kbDisplay, zenith("display"), locked)
 create_bind("XF86PowerOff", zenith("power"), locked)
 create_bind("SUPER + XF86PowerOff", hl.dsp.exec_cmd("systemctl poweroff"), locked)

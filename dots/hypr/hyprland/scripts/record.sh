@@ -42,7 +42,13 @@ getactivemonitor() {
 
 send_notify() {
     if command -v notify-send >/dev/null 2>&1; then
-        notify-send "$@" 2>/dev/null || true
+        notify-send "$@" >/dev/null 2>&1 &
+    fi
+}
+
+refresh_shell_rec() {
+    if command -v quickshell >/dev/null 2>&1; then
+        quickshell ipc call zenith:recording refresh >/dev/null 2>&1 &
     fi
 }
 
@@ -51,7 +57,8 @@ if pidof wl-screenrec gpu-screen-recorder wf-recorder > /dev/null 2>&1; then
     pkill -SIGINT -x wl-screenrec 2>/dev/null || true
     pkill -SIGINT -x gpu-screen-recorder 2>/dev/null || true
     pkill -SIGINT -x wf-recorder 2>/dev/null || true
-    sleep 0.6
+    sleep 0.4
+    refresh_shell_rec
 
     FILE_PATH=$(cat "$STATE_FILE" 2>/dev/null || true)
     rm -f "$STATE_FILE"
@@ -102,27 +109,30 @@ case "${1:-}" in
     --fullscreen-all)
         MIC=$(getmicinput)
         echo "$FULL_PATH" > "$STATE_FILE"
-        send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         if [ -n "$MIC" ]; then
             nohup "$RECORDER" "${MONITOR_ARG[@]}" --audio --audio-device "$MIC" -f "$FULL_PATH" >/dev/null 2>&1 &
         else
             nohup "$RECORDER" "${MONITOR_ARG[@]}" --audio -f "$FULL_PATH" >/dev/null 2>&1 &
         fi
+        refresh_shell_rec
+        send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         ;;
     --fullscreen-sound)
         SOUND=$(getsystemsound)
         echo "$FULL_PATH" > "$STATE_FILE"
-        send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         if [ -n "$SOUND" ]; then
             nohup "$RECORDER" "${MONITOR_ARG[@]}" --audio --audio-device "$SOUND" -f "$FULL_PATH" >/dev/null 2>&1 &
         else
             nohup "$RECORDER" "${MONITOR_ARG[@]}" --audio -f "$FULL_PATH" >/dev/null 2>&1 &
         fi
+        refresh_shell_rec
+        send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         ;;
     --fullscreen)
         echo "$FULL_PATH" > "$STATE_FILE"
-        send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         nohup "$RECORDER" "${MONITOR_ARG[@]}" -f "$FULL_PATH" >/dev/null 2>&1 &
+        refresh_shell_rec
+        send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         ;;
     --region|*)
         if command -v slurp >/dev/null 2>&1; then
@@ -132,12 +142,13 @@ case "${1:-}" in
                 exit 0
             }
             echo "$FULL_PATH" > "$STATE_FILE"
-            send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
             if [ "$RECORDER" = "wl-screenrec" ]; then
                 nohup "$RECORDER" -g "$region" -f "$FULL_PATH" >/dev/null 2>&1 &
             else
                 nohup "$RECORDER" -g "$region" -f "$FULL_PATH" >/dev/null 2>&1 &
             fi
+            refresh_shell_rec
+            send_notify -i screenshooter -a Recorder -h string:x-canonical-private-synchronous:record "Recording started" "$FILE"
         else
             send_notify -a Recorder "slurp tool missing for region recording"
             exit 1
