@@ -12,7 +12,7 @@
     hyprland.url = "github:hyprwm/Hyprland";
 
     quickshell = {
-      url = "github:outfoxxed/quickshell";
+      url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -26,9 +26,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    discord-phoenix = {
+      url = "github:efetutorial/discord-phoenix-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zenith-shell = {
       url = "github:zaeemali272/zenith-shell";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.quickshell.follows = "quickshell";
     };
 
     catfetch = {

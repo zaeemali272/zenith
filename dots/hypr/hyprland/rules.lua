@@ -185,8 +185,8 @@ tagged_rule(music_player_tag, {
     "feishin|Supersonic|Plexamp",
     "Spotify",
     "Cider",
-    "com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt",
-    "youtube-music-bin|youtube-music|youtube-music-git|[Aa]udacious"
+    "com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt|limusic",
+    "youtube-music-bin|youtube-music|youtube-music-git|limusic|[Aa]udacious"
 }, "class")
 tagged_rule(music_player_tag, { "Spotify|Spotify Free" }, "initial_title")
 tagged_rule(communication_app_tag, {
@@ -205,7 +205,7 @@ tagged_rule(screenshare_tag, { "com.obsproject.Studio" }, "class")
 tagged_rule(im_tag, { "[Dd]iscord|[Ww]ebCord|[Vv]esktop" }, "class")
 tagged_rule(gamestore_tag, { "[Ss]team" }, "class")
 tagged_rule(file_manager_tag, { "[Nn]emo|[Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt" }, "class")
-tagged_rule(multimedia_tag, { "youtube-music-bin|youtube-music|youtube-music-git|[Aa]udacious" }, "class")
+tagged_rule(multimedia_tag, { "limusic|youtube-music-bin|youtube-music|youtube-music-git|[Aa]udacious" }, "class")
 tagged_rule(player_tag, { "vlc|mpv" }, "class")
 tagged_rule(settings_tag, { "gnome-disks|wihotspot(-gui)?|file-roller|org.gnome.FileRoller|nm-applet|nm-connection-editor|blueman-manager|pavucontrol|org.pulseaudio.pavucontrol|com.saivert.pwvucontrol|nwg-look|qt5ct|qt6ct|[Yy]ad|xdg-desktop-portal-gtk|org.kde.polkit-kde-authentication-agent-1" }, "class")
 tagged_rule(viewer_tag, { "gnome-system-monitor|org.gnome.SystemMonitor|io.missioncenter.MissionCenter|eog|org.gnome.Loupe" }, "class")

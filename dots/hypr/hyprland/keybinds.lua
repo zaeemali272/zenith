@@ -410,10 +410,10 @@ create_bind(vars.kbZoomReset, zoom_by(-ZOOM_MAX))
 
 -- code:200/201 and code:163/165 are the legacy CD-player keycodes some
 -- earbuds send instead of the XF86 keysyms.
-create_bind({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause", "code:200", "code:201" }, hl.dsp.exec_cmd("playerctl play-pause"), locked)
-create_bind({ vars.kbMediaNext, "XF86AudioNext", "code:163" }, hl.dsp.exec_cmd("playerctl next"), locked)
-create_bind({ vars.kbMediaPrev, "XF86AudioPrev", "code:165" }, hl.dsp.exec_cmd("playerctl previous"), locked)
-create_bind({ vars.kbMediaStop, "XF86AudioStop" }, hl.dsp.exec_cmd("playerctl stop"), locked)
+create_bind({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause", "code:200", "code:201" }, hl.dsp.exec_cmd("quickshell ipc call shell media_play_pause 2>/dev/null || playerctl play-pause"), locked)
+create_bind({ vars.kbMediaNext, "XF86AudioNext", "code:163" }, hl.dsp.exec_cmd("quickshell ipc call shell media_next 2>/dev/null || playerctl next"), locked)
+create_bind({ vars.kbMediaPrev, "XF86AudioPrev", "code:165" }, hl.dsp.exec_cmd("quickshell ipc call shell media_prev 2>/dev/null || playerctl previous"), locked)
+create_bind({ vars.kbMediaStop, "XF86AudioStop" }, hl.dsp.exec_cmd("quickshell ipc call shell media_stop 2>/dev/null || playerctl stop"), locked)
 
 create_bind({ vars.kbVolumeMute, "XF86AudioMute" }, hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/osd.sh volume mute"), locked)
 create_bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), locked)

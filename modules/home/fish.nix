@@ -8,7 +8,6 @@
       ls = "eza --icons";
       ll = "eza -la --icons --git";
       tree = "eza --tree --icons";
-      cat = "bat --paging=never";
     };
 
     plugins = with pkgs.fishPlugins; [

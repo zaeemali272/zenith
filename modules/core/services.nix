@@ -34,10 +34,6 @@
   # Enable Gnome Keyring for secret service API (org.freedesktop.secrets)
   services.gnome.gnome-keyring.enable = true;
 
-  # AnyDesk package (service available on-demand, not started on boot)
-  systemd.packages = [ pkgs.anydesk ];
-  systemd.services.anydesk.wantedBy = [ ];
-
   # System activation script that runs on boot/rebuild:
   # Ensures dotfile symlinks (~/.config/hypr -> ~/zenith/Hyprland-dots, ~/.config/quickshell -> ~/zenith/zenith-shell)
   # exist locally without making network calls or deleting working symlinks on boot.

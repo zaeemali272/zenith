@@ -2,7 +2,7 @@
 
 {
   home.packages = [
-    pkgs.pear-desktop
+    (pkgs.callPackage ../../../pkgs/limusic.nix { })
     pkgs.cameractrls
     pkgs.wineWow64Packages.stable
     pkgs.winetricks

@@ -224,6 +224,27 @@
         "type": "github"
       }
     },
+    "discord-phoenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
+      },
+      "locked": {
+        "lastModified": 1798363032,
+        "narHash": "sha256-A9Lsl66MRz5EK0zJ3fajI5OXZmlcVlRhKGw5TEnyDdc=",
+        "owner": "efetutorial",
+        "repo": "discord-phoenix-nix",
+        "rev": "9a690ca4564cba88168d18a248426e6172e56c8b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "efetutorial",
+        "repo": "discord-phoenix-nix",
+        "type": "github"
+      }
+    },
     "end-4-dots": {
       "flake": false,
       "locked": {
@@ -838,6 +859,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-x86_64-darwin": {
+      "locked": {
+        "lastModified": 1798266453,
+        "narHash": "sha256-7VdDmKN6wR8Xd7/VghC47Ceuczn1E/uVYslNykFlxow=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "bc8e93ee44b5b60c79ab936eb143c674f9dd7b86",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797460341,
@@ -957,36 +994,15 @@
       "locked": {
         "lastModified": 1792651682,
         "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
-        "owner": "outfoxxed",
+        "owner": "quickshell-mirror",
         "repo": "quickshell",
         "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
         "type": "github"
       },
       "original": {
-        "owner": "outfoxxed",
+        "owner": "quickshell-mirror",
         "repo": "quickshell",
         "type": "github"
-      }
-    },
-    "quickshell_3": {
-      "inputs": {
-        "nixpkgs": [
-          "zenith-shell",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1785704021,
-        "narHash": "sha256-eQtczKMAS4ItlB4pr1B3MqBZiyRVl2nkqNdtyRSQMa8=",
-        "ref": "refs/heads/master",
-        "rev": "28771c7c74b42e20afca0b1b63980cb46515537c",
-        "revCount": 835,
-        "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       }
     },
     "root": {
@@ -995,6 +1011,7 @@
         "caelestia-cli": "caelestia-cli",
         "caelestia-shell": "caelestia-shell_2",
         "catfetch": "catfetch",
+        "discord-phoenix": "discord-phoenix",
         "end-4-dots": "end-4-dots",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
@@ -1139,14 +1156,16 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "quickshell": "quickshell_3"
+        "quickshell": [
+          "quickshell"
+        ]
       },
       "locked": {
-        "lastModified": 1798366425,
-        "narHash": "sha256-VTiQZJ70St+aqbkNqUkvt2WlnrU1udU3iqzB4HV7/mA=",
+        "lastModified": 1798380264,
+        "narHash": "sha256-YYu1eUbTaWwWd7m6tLPLQxtbMzSAu8SE0PsZpIlFiHY=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "b14f0b3b2e3720d39add956d8967334e7dddb289",
+        "rev": "a19051b161994a53515a5229a723b256260eedbc",
         "type": "github"
       },
       "original": {
