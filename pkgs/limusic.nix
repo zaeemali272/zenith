@@ -1,4 +1,4 @@
-{ lib, appimageTools, fetchurl }:
+{ lib, appimageTools, fetchurl, glib-networking }:
 
 let
   pname = "limusic";
@@ -24,16 +24,26 @@ appimageTools.wrapType2 {
     openssl
   ];
 
+  profile = ''
+    export GIO_MODULE_DIR="${glib-networking}/lib/gio/modules"
+    export GIO_EXTRA_MODULES="${glib-networking}/lib/gio/modules"
+  '';
+
   extraInstallCommands = ''
     install -Dm444 ${appimageContents}/*.desktop $out/share/applications/${pname}.desktop || true
     if [ -f "$out/share/applications/${pname}.desktop" ]; then
       substituteInPlace $out/share/applications/${pname}.desktop \
         --replace-quiet 'Exec=AppRun' "Exec=${pname}" \
+        --replace-quiet 'Exec=limusic-native' "Exec=${pname}" \
         --replace-quiet 'Exec=limusic' "Exec=${pname}"
     fi
     if [ -d "${appimageContents}/usr/share/icons" ]; then
       mkdir -p $out/share/icons
       cp -r ${appimageContents}/usr/share/icons/* $out/share/icons/
+    fi
+    if [ -f "${appimageContents}/limusic-native.png" ]; then
+      install -Dm444 "${appimageContents}/limusic-native.png" "$out/share/icons/hicolor/256x256/apps/limusic-native.png"
+      ln -sf "limusic-native.png" "$out/share/icons/hicolor/256x256/apps/${pname}.png"
     fi
   '';
 
