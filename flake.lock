@@ -1033,6 +1033,7 @@
         "hyprland-dots": "hyprland-dots",
         "nixpkgs": "nixpkgs_3",
         "quickshell": "quickshell_2",
+        "zenith-cli": "zenith-cli",
         "zenith-shell": "zenith-shell"
       }
     },
@@ -1141,6 +1142,26 @@
       "original": {
         "owner": "hyprwm",
         "repo": "xdg-desktop-portal-hyprland",
+        "type": "github"
+      }
+    },
+    "zenith-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798822226,
+        "narHash": "sha256-tRKrF7+ShqLLX/wodA45/QiA0C+Mg14066TAHDI/o2o=",
+        "owner": "zaeemali272",
+        "repo": "zenith-cli",
+        "rev": "ec41c210b2a3be188720734ea7d606bf7027606e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zaeemali272",
+        "repo": "zenith-cli",
         "type": "github"
       }
     },

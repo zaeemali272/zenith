@@ -32,6 +32,11 @@
       inputs.quickshell.follows = "quickshell";
     };
 
+    zenith-cli = {
+      url = "github:zaeemali272/zenith-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     catfetch = {
       url = "github:zaeemali272/catfetch";
       inputs.nixpkgs.follows = "nixpkgs";
