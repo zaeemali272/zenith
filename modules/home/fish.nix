@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ lib, pkgs, vars, ... }:
 
 {
+  home.packages = [ pkgs.babelfish ];
+
   programs.fish = {
     enable = true;
     shellAliases = {
@@ -38,6 +40,28 @@
 
       # Run Catfetch on initial interactive launch
       if status is-interactive
+        function __zenith_smart_enter
+          set -l cmd (commandline)
+          if test -n "$cmd"
+            commandline --is-valid >/dev/null 2>&1
+            set -l valid_rc $status
+            # 1 = syntax error (0 = valid, 2 = incomplete multiline)
+            if test $valid_rc -eq 1; or string match -rq '^\s*export\s+[A-Za-z_][A-Za-z0-9_]*=~/' -- "$cmd"
+              if type -q babelfish
+                set -l translated (printf '%s\n' "$cmd" | babelfish 2>/dev/null | string collect)
+                if test $status -eq 0 -a -n "$translated"
+                  if printf '%s\n' "$translated" | fish -n >/dev/null 2>&1
+                    commandline -r -- "$translated"
+                  end
+                end
+              end
+            end
+          end
+          commandline -f execute
+        end
+        bind \r __zenith_smart_enter
+        bind \n __zenith_smart_enter
+
         if test -z "$NVIM" -a -z "$YAZI_LEVEL" -a -z "$RANGER_LEVEL" -a "$TERM" != "dumb"
           set -l current_tty (tty 2>/dev/null)
           if test -n "$current_tty" -a "$current_tty" != "not a tty"
@@ -62,7 +86,7 @@
       end
     '';
 
-    functions = {
+    functions = (lib.optionalAttrs (vars.user == "zaeem") {
       # gituser <account>  - switch which GitHub account git uses from now on.
       #   gituser zaeem     -> zaeemali272 (personal)
       #   gituser zenova    -> ZENOVA-WEB
@@ -88,6 +112,7 @@
         end
         echo "git now pushes/pulls as $login"
       '';
+    }) // {
     };
   };
 }

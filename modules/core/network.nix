@@ -5,6 +5,7 @@
   networking.firewall.checkReversePath = false;  
   networking.networkmanager.enable = true;
   networking.networkmanager.dns = "systemd-resolved";
+  networking.networkmanager.wifi.powersave = false;
   networking.modemmanager.enable = false;
 
   # Encrypted DNS over TLS (DoT) with malware & tracker blocking (Quad9 + Cloudflare)
@@ -13,7 +14,7 @@
     settings = {
       Resolve = {
         DNSSEC = "allow-downgrade";
-        DNSOverTLS = "true";
+        DNSOverTLS = "opportunistic";
       };
     };
   };

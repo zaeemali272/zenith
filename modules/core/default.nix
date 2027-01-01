@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -10,6 +10,7 @@
     ./file-manager.nix
     ./fonts.nix
     ./hardware.nix
+    ./k3s.nix
     ./mariadb.nix
     ./network.nix
     ./nh.nix
@@ -26,5 +27,5 @@
     ./wayland.nix
     ./xserver.nix
     ./zenith-cli.nix
-  ];
+  ] ++ lib.optional (builtins.pathExists ../../local/core.nix) ../../local/core.nix;
 }

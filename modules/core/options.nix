@@ -19,5 +19,11 @@
       default = vars.features.virtualization or true;
       description = "Enable libvirtd/QEMU, SPICE USB redirection, and Waydroid.";
     };
+
+    k3s.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = vars.features.k3s or false;
+      description = "Enable local single-node k3s Kubernetes server and kubectl.";
+    };
   };
 }

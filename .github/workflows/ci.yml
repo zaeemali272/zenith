@@ -50,3 +50,17 @@ jobs:
 
       - name: Evaluate V14 Host Derivation
         run: nix eval .#nixosConfigurations.V14.config.system.build.toplevel.drvPath
+
+  cachix-build:
+    name: Build & Push to Cachix
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CACHIX_AUTH_TOKEN != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: cachix/cachix-action@v15
+        with:
+          name: ${{ vars.CACHIX_NAME || 'zenith-nixos' }}
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+      - name: Build V14 System & Push to Cache
+        run: nix build .#nixosConfigurations.V14.config.system.build.toplevel --no-link

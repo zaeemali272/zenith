@@ -12,4 +12,5 @@
   ];
 
   networking.hostName = "V14";
+  zenith.k3s.enable = true;
 }

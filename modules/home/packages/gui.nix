@@ -6,6 +6,7 @@
 
   home.packages = (with pkgs; [
     brave-origin
+    google-chrome
     eog
     zed-editor
     file-roller
@@ -13,8 +14,6 @@
     hicolor-icon-theme
     qpwgraph
     pavucontrol
-    proton-vpn
-    element-desktop
   ]) ++ [
     inputs.discord-phoenix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

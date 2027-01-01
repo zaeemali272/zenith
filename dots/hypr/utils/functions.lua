@@ -119,6 +119,7 @@ local function default_config()
             whatsapp = { enable = true, match = { { class = "whatsapp" } }, move = true },
         },
         music = {
+            limusic = { enable = true, match = { { class = "limusic-native" }, { class = "limusic" } }, command = { "limusic" }, move = true },
             spotify = {
                 enable  = true,
                 match   = { { class = "Spotify" }, { initial_title = "Spotify" }, { initial_title = "Spotify Free" } },

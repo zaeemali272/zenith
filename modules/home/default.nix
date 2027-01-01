@@ -17,12 +17,11 @@ in
     ./pay-respect.nix
     ./quickshell.nix
     ./starship.nix
-    ./zen.nix
   ] ++ lib.optionals aiEnabled [
     ./hermes.nix
     ./omniroute.nix
     ./antigravity.nix
-  ];
+  ] ++ lib.optional (builtins.pathExists ../../local/home.nix) ../../local/home.nix;
 
   home.username = vars.user;
   home.homeDirectory = "/home/${vars.user}";

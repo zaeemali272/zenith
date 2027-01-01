@@ -1033,7 +1033,6 @@
         "hyprland-dots": "hyprland-dots",
         "nixpkgs": "nixpkgs_3",
         "quickshell": "quickshell_2",
-        "zen-browser": "zen-browser",
         "zenith-shell": "zenith-shell"
       }
     },
@@ -1145,26 +1144,6 @@
         "type": "github"
       }
     },
-    "zen-browser": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797760463,
-        "narHash": "sha256-dDX4mRKsYwIldMPyoUOK7l69Sb0LM5uOwpER1YdPZ8A=",
-        "owner": "youwen5",
-        "repo": "zen-browser-flake",
-        "rev": "6a7cc4f49d4c1be7d7ea3d6d0040a625d588fbb8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "youwen5",
-        "repo": "zen-browser-flake",
-        "type": "github"
-      }
-    },
     "zenith-shell": {
       "inputs": {
         "nixpkgs": [
@@ -1175,11 +1154,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798380264,
-        "narHash": "sha256-YYu1eUbTaWwWd7m6tLPLQxtbMzSAu8SE0PsZpIlFiHY=",
+        "lastModified": 1798822226,
+        "narHash": "sha256-sc03nYUwcJUnrZEelmOfl9NgAcDshpxNcOh61BMpVg0=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "a19051b161994a53515a5229a723b256260eedbc",
+        "rev": "aaa28229da593652f2f8f71b09d1b24f021c9729",
         "type": "github"
       },
       "original": {

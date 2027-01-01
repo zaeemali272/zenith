@@ -72,15 +72,14 @@ lib.mkIf config.zenith.virtualization.enable {
   '';
 
   # Recommended VM utilities, guest tools, and viewers
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = (with pkgs; [
     virt-viewer
     spice
     spice-gtk
     spice-protocol
-    virtio-win
     win-spice
     dnsmasq
     dmidecode
     bindfs
-  ];
+  ]) ++ lib.optional (vars.features.virtioWin or false) pkgs.virtio-win;
 }
