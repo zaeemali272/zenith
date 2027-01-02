@@ -3,6 +3,8 @@
 {
   networking.nftables.enable = true;
   networking.firewall.enable = true;
+  # Allow mDNS (5353) and NectarLink QUIC (7718) for local phone discovery/pairing.
+  networking.firewall.allowedUDPPorts = [ 5353 7718 ];
   # "loose" allows WireGuard/asymmetric routes while keeping basic anti-spoofing.
   networking.firewall.checkReversePath = "loose";
   networking.networkmanager.enable = true;
