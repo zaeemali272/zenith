@@ -35,6 +35,9 @@ in
 
   home.sessionVariables.BROWSER = "brave-origin";
 
+  xdg.configFile."mimeapps.list".force = true;
+  xdg.dataFile."applications/mimeapps.list".force = true;
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
