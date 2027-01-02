@@ -27,6 +27,9 @@
     unitConfig.DefaultDependencies = false;
   };
 
+  # Skip slow mandb cache re-indexing on every rebuild (~30-60s). man pages still work.
+  documentation.man.cache.enable = false;
+
   # Cap persistent journald logs so smaller SSDs don't fill up silently
   services.journald.settings.Journal.SystemMaxUse = "250M";
 

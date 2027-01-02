@@ -28,6 +28,7 @@ in
   home.stateVersion = "26.05";
 
   programs.home-manager.enable = true;
+  programs.man.generateCaches = false;
 
   programs.hyprland-dots.enable = true;
   programs.zenith-shell.enable = true;
