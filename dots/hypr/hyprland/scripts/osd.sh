@@ -41,7 +41,7 @@ send_notify() {
 
 case "$ACTION" in
 brightness)
-    STEP=5
+    STEP=3
     # Find sysfs backlight path if available
     SYSFS_BACKLIGHT=""
     for b in /sys/class/backlight/*; do
