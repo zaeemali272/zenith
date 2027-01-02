@@ -865,15 +865,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1798862703,
-        "narHash": "sha256-k1p6lDVLYoDTn4+q1oqxT7FowpI1qT+qNGNjQ3DJDeI=",
+        "lastModified": 1798717856,
+        "narHash": "sha256-BDy4l0XwljA5tzwf+UK/ZsO9cghIJ61JD5eoi4ENYao=",
         "owner": "thtbee",
         "repo": "nectarlink",
-        "rev": "a09d15574f8fb280fc12a8103d2bb1a59d49415d",
+        "rev": "b9200c9e1ab470ed7143e1b7a0f7946b9ebafcfe",
         "type": "github"
       },
       "original": {
         "owner": "thtbee",
+        "ref": "v0.1.8",
         "repo": "nectarlink",
         "type": "github"
       }
