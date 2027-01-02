@@ -4,11 +4,15 @@ export PATH="/etc/profiles/per-user/${USER:-$(id -un)}/bin:/run/current-system/s
 ACTION="${1:-}"
 DIR="${2:-}"
 
+shell_running() {
+    pgrep -f '(^|/)(\.?quickshell|caelestia-shell)(-wrap|-wrapped)?( |$)' >/dev/null 2>&1
+}
+
 send_notify() {
     local val="$1" tag="$2" msg="$3"
     # Quickshell / Caelestia render native PipeWire & backlight OSDs directly;
     # sending notify-send there spams duplicate regular notifications.
-    if pgrep -x quickshell >/dev/null 2>&1 || pgrep -f caelestia-shell >/dev/null 2>&1; then
+    if shell_running; then
         return 0
     fi
     if command -v notify-send >/dev/null 2>&1; then
@@ -136,6 +140,24 @@ brightness)
 
 volume)
     STEP=3
+    # Under Quickshell/Caelestia, VolumeService tracks PipeWire live and renders the OSD.
+    # Avoid double wpctl/awk/grep calls on every key-repeat so holding the key stays crisp.
+    if shell_running; then
+        case "$DIR" in
+            up)
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null || true
+                wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ "${STEP}%+" 2>/dev/null || true
+                ;;
+            down)
+                wpctl set-volume @DEFAULT_AUDIO_SINK@ "${STEP}%-" 2>/dev/null || true
+                ;;
+            mute)
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle 2>/dev/null || true
+                ;;
+        esac
+        exit 0
+    fi
+
     STATUS=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || echo "Volume: 0.00")
     VOL=$(awk '{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+\.[0-9]+$/) {print int($i*100+0.5); exit}}' <<<"$STATUS")
     VOL="${VOL:-0}"
