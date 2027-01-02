@@ -1175,11 +1175,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798868434,
-        "narHash": "sha256-/z9/rAPQmkFLaVhoT8JSqFzlJN1tKQGObUgBxk2oX/E=",
+        "lastModified": 1798868506,
+        "narHash": "sha256-Oe5XIFG0/0rXitlJEd2uLDSbEn2yaREUfJgoyyCXe5w=",
         "owner": "zaeemali272",
         "repo": "zenith-shell",
-        "rev": "13385bd676cef2501e9a1d0b88ef8f2fd07feacd",
+        "rev": "438ce6b617f84210bc244284a3a5f5db5522ca28",
         "type": "github"
       },
       "original": {
