@@ -95,29 +95,44 @@ brightness)
         return 1
     }
 
+    set_backlight_raw() {
+        local raw="$1"
+        (( raw < 1 )) && raw=1
+        (( raw > MAX )) && raw=$MAX
+        if [ -n "$SYSFS_BACKLIGHT" ] && [ -w "$SYSFS_BACKLIGHT/brightness" ]; then
+            echo "$raw" > "$SYSFS_BACKLIGHT/brightness" 2>/dev/null && return 0
+        fi
+        brightnessctl $DEV_FLAG -q set "$raw" >/dev/null 2>&1 && return 0
+        return 1
+    }
+
+    smooth_backlight_to() {
+        local target_raw="$1"
+        (( target_raw < 1 )) && target_raw=1
+        (( target_raw > MAX )) && target_raw=$MAX
+        local steps=4
+        local diff=$(( target_raw - CUR_RAW ))
+        local i intermediate
+        for (( i = 1; i < steps; i++ )); do
+            intermediate=$(( CUR_RAW + (diff * i) / steps ))
+            set_backlight_raw "$intermediate" || true
+            sleep 0.012
+        done
+        set_backlight_raw "$target_raw" || set_backlight_perc "$NEW_PERC" || true
+    }
+
     case "$DIR" in
         up)
             NEW_PERC=$(( CUR + STEP ))
             if (( NEW_PERC > 100 )); then NEW_PERC=100; fi
-            if (( CUR == 0 && CUR_RAW == 0 )); then
-                brightnessctl $DEV_FLAG set 1% >/dev/null 2>&1 || true
-            fi
-            if ! brightnessctl $DEV_FLAG set "+${STEP}%" >/dev/null 2>&1; then
-                set_backlight_perc "$NEW_PERC" || true
-            fi
+            TARGET_RAW=$(( (NEW_PERC * MAX + 50) / 100 ))
+            smooth_backlight_to "$TARGET_RAW"
             ;;
         down)
             NEW_PERC=$(( CUR - STEP ))
             if (( NEW_PERC < 1 )); then NEW_PERC=1; fi
-            if (( CUR <= STEP )); then
-                if ! brightnessctl $DEV_FLAG set 1% >/dev/null 2>&1; then
-                    set_backlight_perc 1 || true
-                fi
-            else
-                if ! brightnessctl $DEV_FLAG set "${STEP}%-" >/dev/null 2>&1; then
-                    set_backlight_perc "$NEW_PERC" || true
-                fi
-            fi
+            TARGET_RAW=$(( (NEW_PERC * MAX + 50) / 100 ))
+            smooth_backlight_to "$TARGET_RAW"
             ;;
     esac
 
