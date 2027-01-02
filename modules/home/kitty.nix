@@ -74,9 +74,5 @@
     X-XFCE-Commands=kitty
     X-XFCE-CommandsWithParameter=kitty --directory="%s"
   '';
-
-  xdg.mimeApps = {
-    enable = false;
-  };
 }
 

@@ -135,7 +135,11 @@ brightness)
         icon="🔆"
     fi
 
-    send_notify "$CUR" brightness "$icon  Brightness ${CUR}%"
+    if shell_running; then
+        quickshell ipc --any-display call zenith:brightness sync "$CUR" >/dev/null 2>&1 &
+    else
+        send_notify "$CUR" brightness "$icon  Brightness ${CUR}%"
+    fi
     ;;
 
 volume)

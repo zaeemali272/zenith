@@ -8,7 +8,11 @@
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
       if ((action.id == "org.freedesktop.UPower.PowerProfiles.switch-profile" ||
-           action.id == "org.freedesktop.UPower.PowerProfiles.hold-profile") &&
+           action.id == "org.freedesktop.UPower.PowerProfiles.hold-profile" ||
+           action.id == "org.freedesktop.resolve1.set-dns-servers" ||
+           action.id == "org.freedesktop.resolve1.set-domains" ||
+           action.id == "org.freedesktop.resolve1.set-dns-over-tls" ||
+           action.id == "org.freedesktop.resolve1.revert") &&
           subject.isInGroup("wheel")) {
         return polkit.Result.YES;
       }

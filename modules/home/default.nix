@@ -33,6 +33,19 @@ in
   programs.hyprland-dots.enable = true;
   programs.zenith-shell.enable = true;
 
+  home.sessionVariables.BROWSER = "brave-origin";
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/http" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/https" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/about" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/unknown" = [ "brave-origin.desktop" ];
+    };
+  };
+
   xdg.configFile."hypr/xdph.conf".text = ''
     screencopy {
         allow_token_by_default = true

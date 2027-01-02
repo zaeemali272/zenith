@@ -7,7 +7,7 @@ return {
 
     -- Apps
     terminal                   = "kitty -1",
-    browser                    = "zen",
+    browser                    = "brave-origin",
     editor                     = "antigravity-ide",
     fileExplorer               = "thunar",
     audioSettings              = "pavucontrol",
