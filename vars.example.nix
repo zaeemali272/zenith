@@ -9,6 +9,6 @@
   features = {
     ai = true;             # Ollama, Hermes, OmniRoute, Antigravity
     gaming = true;         # Steam, GameMode, MangoHud, 32-bit graphics
-    virtualization = true; # QEMU/libvirtd, Waydroid
+    virtualization = false; # QEMU/libvirtd, Waydroid (set true to enable)
   };
 }

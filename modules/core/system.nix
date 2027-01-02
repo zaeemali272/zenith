@@ -27,6 +27,9 @@
     unitConfig.DefaultDependencies = false;
   };
 
+  # Cap persistent journald logs so smaller SSDs don't fill up silently
+  services.journald.settings.Journal.SystemMaxUse = "250M";
+
   zramSwap = {
     enable = true;
     algorithm = "zstd";

@@ -4,15 +4,13 @@
       "acpi",
       "acpi_call",
       "nss-mdns",
-      "sof-firmware",
-      "tlp"
+      "sof-firmware"
     ],
     "aur": []
   },
   "extras": {
     "pacman": [
-      "python-pysocks",
-      "element-desktop"
+      "python-pysocks"
     ],
     "aur": [
       "pear-desktop-bin"
@@ -23,7 +21,6 @@
     "aur": [
       "freedownloadmanager-bin",
       "antigravity-ide",
-      "zen-browser-bin",
       "thorium-browser-bin"
     ]
   },
@@ -61,19 +58,20 @@
   },
   "aur": {
     "pacman": [
+      "btop",
       "cliphist",
-      "eog",
-      "hyprshot",
-      "ncdu",
-      "xdotool"
+      "gdu",
+      "imv",
+      "slurp",
+      "swappy",
+      "wtype"
     ],
     "aur": [
       "libayatana-appindicator-glib",
       "quickshell-git",
       "rar",
       "ttf-material-icons-git",
-      "ttf-material-symbols-variable-git",
-      "wlogout"
+      "ttf-material-symbols-variable-git"
     ]
   },
   "core": {
@@ -92,9 +90,7 @@
       "ffmpegthumbnailer",
       "file-roller",
       "fish",
-      "gammastep",
       "git",
-      "glances",
       "gnome-keyring",
       "gpu-screen-recorder",
       "grim",
@@ -102,9 +98,7 @@
       "gst-plugins-bad",
       "gst-plugins-good",
       "gvfs",
-      "hypridle",
       "hyprland",
-      "hyprlock",
       "hyprpicker",
       "hyprpolkitagent",
       "hyprsunset",

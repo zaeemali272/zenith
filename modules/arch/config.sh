@@ -24,6 +24,13 @@ setup_quickshell() {
         git -C "$qs_dir" reset --hard origin/main || log_warn "Git reset failed."
     fi
     
+    if command -v rustc >/dev/null 2>&1 && [[ -f "$qs_dir/zenithd/src/main.rs" ]]; then
+        log "Building zenithd Rust backend..."
+        mkdir -p "$qs_dir/zenithd/target/release"
+        rustc "$qs_dir/zenithd/src/main.rs" --edition 2021 -O -o "$qs_dir/zenithd/target/release/zenithd" \
+            || log_warn "zenithd build failed; shell will fall back to Python scripts."
+    fi
+
     log_success "Quickshell setup complete."
 }
 

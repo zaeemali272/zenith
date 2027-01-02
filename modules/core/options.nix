@@ -16,8 +16,8 @@
 
     virtualization.enable = lib.mkOption {
       type = lib.types.bool;
-      default = vars.features.virtualization or true;
-      description = "Enable libvirtd/QEMU, SPICE USB redirection, and Waydroid.";
+      default = vars.features.virtualization or false;
+      description = "Enable libvirtd/QEMU, SPICE USB redirection, virtio-win (optional), and Waydroid.";
     };
 
     k3s.enable = lib.mkOption {

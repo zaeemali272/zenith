@@ -1,4 +1,4 @@
-{ pkgs, vars, ... }:
+{ config, lib, pkgs, vars, ... }:
 
 let
   zenithSession = pkgs.writeShellScript "zenith-session" ''
@@ -9,7 +9,9 @@ in
   users.users.${vars.user} = {
     isNormalUser = true;
     description = vars.fullName;
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "input" "storage" "kvm" "libvirtd" "docker" ];
+    extraGroups = [ "wheel" "networkmanager" "video" "audio" "input" "storage" "kvm" ]
+      ++ lib.optionals config.zenith.virtualization.enable [ "libvirtd" ]
+      ++ lib.optionals config.virtualisation.docker.enable [ "docker" ];
     shell = pkgs.fish;
   } // (if vars ? hashedPassword && vars.hashedPassword != "" then {
     hashedPassword = vars.hashedPassword;
