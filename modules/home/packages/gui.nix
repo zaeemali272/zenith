@@ -16,5 +16,6 @@
     pavucontrol
   ]) ++ [
     inputs.discord-phoenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.nectarlink.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

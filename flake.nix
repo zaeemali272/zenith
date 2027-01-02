@@ -26,6 +26,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Keep upstream nixpkgs pinned so builds hit https://nectarlink.cachix.org
+    nectarlink.url = "github:thtbee/nectarlink";
+
     zenith-shell = {
       url = "github:zaeemali272/zenith-shell";
       inputs.nixpkgs.follows = "nixpkgs";
