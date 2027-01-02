@@ -159,6 +159,10 @@ volume)
                 wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle 2>/dev/null || true
                 ;;
         esac
+        STATUS=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || echo "Volume: 0.00")
+        VOL=$(awk '{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+\.[0-9]+$/) {print int($i*100+0.5); exit}}' <<<"$STATUS")
+        IS_MUTED=$(grep -q MUTED <<<"$STATUS" && echo true || echo false)
+        quickshell ipc --any-display call zenith:volume sync "${VOL:-0}" "$IS_MUTED" >/dev/null 2>&1 &
         exit 0
     fi
 
