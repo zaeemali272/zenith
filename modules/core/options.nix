@@ -25,5 +25,17 @@
       default = vars.features.k3s or false;
       description = "Enable local single-node k3s Kubernetes server and kubectl.";
     };
+
+    opensnitch.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = vars.features.opensnitch or false;
+      description = "Enable OpenSnitch per-app outbound firewall (opt-in; ~3% idle CPU).";
+    };
+
+    cloudflareWarp.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = vars.features.cloudflareWarp or false;
+      description = "Enable Cloudflare WARP daemon (warp-svc / warp-cli) for the QS toggle.";
+    };
   };
 }

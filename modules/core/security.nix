@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   security.polkit.enable = true;
@@ -24,15 +24,15 @@
   # desktop fails silently -- pkexec has nowhere to ask, so it just returns an
   # error nobody sees. That is why toggling battery conservation from the shell
   # appeared to do nothing at all.
-  # Application-level firewall (Rethink alternative for Linux)
-  services.opensnitch.enable = true;
+  # Application-level firewall (opt-in via zenith.opensnitch.enable / vars.features.opensnitch).
+  # Off by default: avoids ~3% idle eBPF CPU overhead and VPN/LAN discovery conflicts.
+  services.opensnitch.enable = config.zenith.opensnitch.enable;
 
   environment.systemPackages = [
     pkgs.hyprpolkitagent
     pkgs.libsecret
     pkgs.seahorse
-    pkgs.opensnitch-ui
-  ];
+  ] ++ lib.optional config.zenith.opensnitch.enable pkgs.opensnitch-ui;
 
   systemd.user.services.hyprpolkitagent = {
     description = "Hyprland polkit authentication agent";
